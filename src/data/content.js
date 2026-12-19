@@ -120,19 +120,19 @@ export const content = {
       ],
       highlights: [
         {
-          id: 'academic',
-          label: 'Academic Core',
-          value: 'Information Systems & System Analysis',
+          id: 'tech-focus',
+          label: 'TECH FOCUS',
+          value: 'Web Development & Data Science',
         },
         {
-          id: 'organization',
-          label: 'Campus & Organization',
-          value: 'Team Collaboration & Event Operations', // TODO: ganti dengan nama organisasi/divisi asli
+          id: 'web-tools',
+          label: 'WEB & TOOLS',
+          value: 'Local-First Apps & Browser Extensions',
         },
         {
-          id: 'writing',
-          label: 'Writing & Documentation',
-          value: 'Technical Notes, Specs & Essays', // TODO: ganti dengan fokus tulisan/publikasi asli
+          id: 'currently-learning',
+          label: 'CURRENTLY LEARNING',
+          value: 'Web Dev & Business Process',
         },
       ],
     },
@@ -259,19 +259,19 @@ export const content = {
       ],
       highlights: [
         {
-          id: 'academic',
-          label: 'Fokus Akademik',
-          value: 'Sistem Informasi & Analisis Sistem',
+          id: 'tech-focus',
+          label: 'FOKUS TEKNIS',
+          value: 'Web Development & Data Science',
         },
         {
-          id: 'organization',
-          label: 'Organisasi & Kampus',
-          value: 'Kolaborasi Tim & Operasional Kegiatan', // TODO: ganti dengan nama organisasi/divisi asli
+          id: 'web-tools',
+          label: 'WEB & TOOLS',
+          value: 'Aplikasi Local-First & Ekstensi Browser',
         },
         {
-          id: 'writing',
-          label: 'Tulisan & Dokumentasi',
-          value: 'Catatan Teknis, Spesifikasi & Esai', // TODO: ganti dengan fokus tulisan/publikasi asli
+          id: 'currently-learning',
+          label: 'SEDANG DIPELAJARI',
+          value: 'Web Dev & Proses Bisnis',
         },
       ],
     },

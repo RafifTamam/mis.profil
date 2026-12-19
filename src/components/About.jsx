@@ -1,9 +1,9 @@
-import { GraduationCap, PenLine, User, Users } from 'lucide-react';
+import { BookOpen, Code2, User, Wrench } from 'lucide-react';
 
 const HIGHLIGHT_ICONS = {
-  academic: GraduationCap,
-  organization: Users,
-  writing: PenLine,
+  'tech-focus': Code2,
+  'web-tools': Wrench,
+  'currently-learning': BookOpen,
 };
 
 export default function About({ about }) {
@@ -50,7 +50,7 @@ export default function About({ about }) {
       {about.highlights?.length > 0 && (
         <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
           {about.highlights.map((item) => {
-            const Icon = HIGHLIGHT_ICONS[item.id] || GraduationCap;
+            const Icon = HIGHLIGHT_ICONS[item.id] || Code2;
 
             return (
               <div
