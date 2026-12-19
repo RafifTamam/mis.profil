@@ -1,245 +1,43 @@
-<!DOCTYPE html>
-<html lang="id" data-theme="light">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Muhammad Rafif Tamam</title>
-  <meta name="description" content="Profil Muhammad Rafif Tamam — Information Systems Student at UIN Syarif Hidayatullah Jakarta. Temukan semua media sosial saya di satu halaman.">
+<!doctype html>
+<html lang="en" class="dark">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Muhammad Rafif Tamam — Portfolio</title>
+    <meta
+      name="description"
+      content="Muhammad Rafif Tamam — Information Systems Student at UIN Syarif Hidayatullah Jakarta. Developer dashboard, featured projects, and verified credentials."
+    />
 
-  <!-- Open Graph (preview tautan saat dibuka dari Instagram/WhatsApp) -->
-  <meta property="og:type" content="website">
-  <meta property="og:title" content="Muhammad Rafif Tamam">
-  <meta property="og:description" content="Information Systems Student at UIN Syarif Hidayatullah Jakarta">
-  <!-- GANTI: setelah di-hosting, ganti nilai berikut dengan URL absolut foto kamu, mis. https://namadomain.com/foto.jpg -->
-  <meta property="og:image" content="foto.jpg">
+    <!-- Open Graph Metadata -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Muhammad Rafif Tamam — Portfolio" />
+    <meta
+      property="og:description"
+      content="Information Systems Student at UIN Syarif Hidayatullah Jakarta. Projects, technical interests, and credentials."
+    />
+    <meta property="og:image" content="./foto.jpg" />
 
-  <!-- Warna bilah browser mengikuti mode terang/gelap -->
-  <meta name="theme-color" content="#ffffff">
+    <!-- Browser Theme Color (Midnight Dark) -->
+    <meta name="theme-color" content="#0d1117" />
 
-  <!-- Favicon: inisial "RT" (inline SVG, tanpa file eksternal) -->
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23111111'/%3E%3Ctext x='32' y='43' font-family='Arial,sans-serif' font-size='28' font-weight='700' fill='%23ffffff' text-anchor='middle'%3ERT%3C/text%3E%3C/svg%3E">
+    <!-- Inline SVG Favicon: RT Monogram (#0d1117 dark bg + #a855f7 violet border + #f0f6fc crisp text) -->
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect x='2' y='2' width='60' height='60' rx='14' fill='%230d1117' stroke='%23a855f7' stroke-width='4'/%3E%3Ctext x='32' y='42' font-family='Inter,system-ui,-apple-system,sans-serif' font-size='26' font-weight='700' letter-spacing='-1' fill='%23f0f6fc' text-anchor='middle'%3ERT%3C/text%3E%3C/svg%3E"
+    />
 
-  <!-- Atur tema sebelum halaman dirender agar tidak berkedip -->
-  <script>
-    (function () {
-      try {
-        var t = localStorage.getItem('theme');
-        if (!t) t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
-        document.documentElement.setAttribute('data-theme', t);
-      } catch (e) { /* localStorage tidak tersedia, tetap pakai default light */ }
-    })();
-  </script>
-
-  <style>
-    /* ===== PALET WARNA (monokrom) — ubah nilai di sini untuk mengganti warna ===== */
-    :root {
-      color-scheme: light;
-      --bg: #ffffff;
-      --text: #171717;
-      --text-muted: #525252;
-      --card-bg: #f4f4f5;
-      --card-border: #e4e4e7;
-      --card-hover-bg: #e9e9ec;
-      --avatar-border: #d4d4d8;
-      --shadow: 0 1px 2px rgba(0, 0, 0, .05);
-    }
-    [data-theme="dark"] {
-      color-scheme: dark;
-      --bg: #0a0a0a;
-      --text: #fafafa;
-      --text-muted: #a3a3a3;
-      --card-bg: #171717;
-      --card-border: #262626;
-      --card-hover-bg: #242424;
-      --avatar-border: #3f3f46;
-      --shadow: 0 1px 2px rgba(0, 0, 0, .5);
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    body {
-      font-family: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      min-height: 100vh;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 40px 20px;
-      line-height: 1.5;
-      transition: background-color .3s ease, color .3s ease;
-    }
-
-    .container {
-      width: 100%;
-      max-width: 480px; /* lebar maksimal halaman, ubah di sini jika ingin lebih lebar */
-      text-align: center;
-    }
-
-    /* ===== TOMBOL GANTI MODE (gelap / terang) ===== */
-    .theme-toggle {
-      position: fixed;
-      top: 16px;
-      right: 16px;
-      width: 44px;
-      height: 44px;
-      border-radius: 50%;
-      border: 1px solid var(--card-border);
-      background: var(--card-bg);
-      color: var(--text);
-      cursor: pointer;
-      display: grid;
-      place-items: center;
-      transition: background-color .2s ease, transform .2s ease;
-    }
-    .theme-toggle:hover { background: var(--card-hover-bg); transform: scale(1.06); }
-    .theme-toggle svg { width: 20px; height: 20px; }
-    .icon-sun { display: none; }
-    [data-theme="dark"] .icon-sun { display: block; }
-    [data-theme="dark"] .icon-moon { display: none; }
-
-    /* ===== PROFIL ===== */
-    .avatar {
-      position: relative;
-      width: 120px;
-      height: 120px;
-      margin: 0 auto 20px;
-      border-radius: 50%;
-      overflow: hidden;
-      border: 2px solid var(--avatar-border);
-      background: var(--card-bg);
-    }
-    .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .avatar-fallback {
-      position: absolute;
-      inset: 0;
-      display: grid;
-      place-items: center;
-      font-size: 44px;
-      font-weight: 700;
-      color: var(--text-muted);
-    }
-    .avatar-fallback[hidden] { display: none; }
-
-    h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -.02em; }
-    .tagline { color: var(--text-muted); font-size: .95rem; margin-top: 6px; }
-
-    /* ===== DAFTAR TOMBOL LINK ===== */
-    .links {
-      margin-top: 32px;
-      display: flex;
-      flex-direction: column;
-      gap: 12px;
-    }
-    .link-card {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      min-height: 52px; /* tinggi sentuh nyaman di HP (>= 44px) */
-      padding: 12px 18px;
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 14px;
-      color: var(--text);
-      text-decoration: none;
-      font-weight: 600;
-      font-size: 1rem;
-      box-shadow: var(--shadow);
-      transition: background-color .2s ease, transform .2s ease, border-color .2s ease;
-    }
-    .link-card:hover { background: var(--card-hover-bg); transform: translateY(-2px); }
-    .link-card:active { transform: translateY(0); }
-    .link-card:focus-visible { outline: 2px solid var(--text); outline-offset: 2px; }
-    .link-card svg { width: 22px; height: 22px; flex-shrink: 0; }
-
-    footer { margin-top: 40px; color: var(--text-muted); font-size: .8rem; }
-
-    /* ===== ANIMASI MASUK (fade + naik, bertahap) ===== */
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(14px); }
-      to   { opacity: 1; transform: translateY(0); }
-    }
-    .fade-item {
-      animation: fadeUp .5s ease both;
-      animation-delay: calc(var(--i, 0) * 90ms);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .fade-item { animation: none; }
-      .link-card, .theme-toggle, body { transition: none; }
-    }
-  </style>
-</head>
-<body>
-  <button class="theme-toggle" id="theme-toggle" aria-label="Ganti mode gelap / terang">
-    <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
-    <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><line x1="12" y1="2" x2="12" y2="4"/><line x1="12" y1="20" x2="12" y2="22"/><line x1="4.93" y1="4.93" x2="6.34" y2="6.34"/><line x1="17.66" y1="17.66" x2="19.07" y2="19.07"/><line x1="2" y1="12" x2="4" y2="12"/><line x1="20" y1="12" x2="22" y2="12"/><line x1="4.93" y1="19.07" x2="6.34" y2="17.66"/><line x1="17.66" y1="6.34" x2="19.07" y2="4.93"/></svg>
-  </button>
-
-  <main class="container">
-    <header>
-      <div class="avatar fade-item" style="--i:0">
-        <!-- Foto profil: simpan foto kamu sebagai "foto.jpg" di folder yang sama dengan index.html -->
-        <img src="foto.jpg" alt="Foto profil Muhammad Rafif Tamam"
-             onerror="this.remove();document.getElementById('avatar-fallback').hidden=false;">
-        <!-- Fallback inisial "RT" muncul otomatis jika foto.jpg tidak ditemukan -->
-        <span class="avatar-fallback" id="avatar-fallback" hidden>RT</span>
-      </div>
-      <h1 class="fade-item" style="--i:1">Muhammad Rafif Tamam</h1>
-      <p class="tagline fade-item" style="--i:2">Information Systems Student at UIN Syarif Hidayatullah Jakarta</p>
-    </header>
-
-    <nav class="links" aria-label="Tautan media sosial">
-
-      <!-- ============================================================
-           CARA MENAMBAH LINK BARU:
-           Salin salah satu blok <a> di bawah, tempel tepat di
-           bawahnya, lalu ganti href, ikon SVG, dan nama platformnya.
-           ============================================================ -->
-
-      <a class="link-card fade-item" style="--i:3" href="https://www.instagram.com/t_d_lrig/" target="_blank" rel="noopener" aria-label="Buka Instagram Muhammad Rafif Tamam">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg>
-        <span>Instagram</span>
-      </a>
-
-      <a class="link-card fade-item" style="--i:4" href="https://www.tiktok.com/@urangngawi" target="_blank" rel="noopener" aria-label="Buka TikTok Muhammad Rafif Tamam">
-        <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M448,209.9a210.06,210.06,0,0,1-122.77-39.25V349.38A162.55,162.55,0,1,1,185,188.31V278.2a74.62,74.62,0,1,0,52.23,71.18V0l88,0a121.18,121.18,0,0,0,1.86,22.17h0A122.18,122.18,0,0,0,381,102.39a121.43,121.43,0,0,0,67,20.14Z"/></svg>
-        <span>TikTok</span>
-      </a>
-
-      <a class="link-card fade-item" style="--i:5" href="https://www.linkedin.com/in/muhammad-rafif-tamam-704664392" target="_blank" rel="noopener" aria-label="Buka LinkedIn Muhammad Rafif Tamam">
-        <svg viewBox="0 0 448 512" fill="currentColor" aria-hidden="true"><path d="M416,32H31.9C14.3,32,0,46.5,0,64.3V448c0,17.8,14.3,32,31.9,32H416c17.6,0,32-14.2,32-32V64.3C448,46.5,433.6,32,416,32ZM135.4,416H68.2V202.2h67.2Zm-33.6-243.5c-21.6,0-39.2-17.6-39.2-39.2s17.6-39.2,39.2-39.2,39.2,17.6,39.2,39.2S124,416,101.8,416Zm313.6,243.5H314.4V320c0-23.3-.4-53.3-32.5-53.3-32.5,0-37.5,25.4-37.5,51.6V416h-67.2V202.2h64.4v29.6h.9c9-17.2,31-35.4,63.8-35.4c68.3,0,81,44.9,81,103.3Z"/></svg>
-        <span>LinkedIn</span>
-      </a>
-
-      <a class="link-card fade-item" style="--i:6" href="mailto:muhammadrafif.t5@gmail.com" aria-label="Kirim email ke Muhammad Rafif Tamam">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-        <span>Email</span>
-      </a>
-
-    </nav>
-
-    <footer class="fade-item" style="--i:7">© 2026 Muhammad Rafif Tamam</footer>
-  </main>
-
-  <script>
-    // Logika tombol ganti mode gelap/terang
-    (function () {
-      var btn = document.getElementById('theme-toggle');
-      var metaThemeColor = document.querySelector('meta[name="theme-color"]');
-      function apply(theme) {
-        document.documentElement.setAttribute('data-theme', theme);
-        try { localStorage.setItem('theme', theme); } catch (e) {}
-        if (metaThemeColor) metaThemeColor.setAttribute('content', theme === 'dark' ? '#0a0a0a' : '#ffffff');
-      }
-      btn.addEventListener('click', function () {
-        var current = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
-        apply(current === 'dark' ? 'light' : 'dark');
-      });
-      // Sinkronkan warna bilah browser saat pertama kali dimuat
-      var initial = document.documentElement.getAttribute('data-theme') || 'light';
-      if (metaThemeColor) metaThemeColor.setAttribute('content', initial === 'dark' ? '#0a0a0a' : '#ffffff');
-    })();
-  </script>
-</body>
+    <!-- Google Fonts: Inter (400, 500, 600, 700) & JetBrains Mono (400, 500, 600) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body class="bg-[#0d1117] text-[#f0f6fc] antialiased">
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
