@@ -129,7 +129,7 @@ export default function HeroBanner({ hero, profile }) {
             aria-hidden="true"
           />
           <span className="truncate">
-            {profile?.username || 'rafiftamam'}{' '}
+            {profile?.username || 'RafifTamam'}{' '}
             <span className="text-[#8b949e]/60">/</span>{' '}
             <span className="text-[#f0f6fc]/90">README.md</span>
           </span>

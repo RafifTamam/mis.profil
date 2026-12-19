@@ -14,7 +14,7 @@ export const SUPPORTED_LANGS = ['en', 'id'];
  */
 export const sharedProfile = {
   name: 'Muhammad Rafif Tamam',
-  username: 'rafiftamam', // TODO: ganti dengan username GitHub asli
+  username: 'RafifTamam',
   location: 'Jakarta, Indonesia',
   timezone: 'Asia/Jakarta',
   utcOffsetLabel: 'WIB / UTC+07:00',
@@ -37,8 +37,8 @@ export const sharedProfile = {
     {
       id: 'github',
       label: 'GitHub',
-      handle: '@rafiftamam', // TODO: ganti dengan username GitHub asli
-      url: 'https://github.com/username', // TODO: ganti URL GitHub
+      handle: '@RafifTamam',
+      url: 'https://github.com/RafifTamam',
     },
     {
       id: 'linkedin',
@@ -137,87 +137,46 @@ export const content = {
       ],
     },
 
-    // TODO: Ganti keempat proyek placeholder di bawah ini dengan proyek asli Anda
     projects: [
       {
-        id: 'academic-workflow-portal',
+        id: 'kerjakan-yuk',
         code: 'PROJECT / 01',
-        title: 'Academic Workflow & Submission Portal',
-        category: 'Information Systems Web App',
-        role: 'System Analyst & Frontend Developer',
+        title: 'Kerjakan-Yuk',
+        category: 'Browser Extension / Productivity',
+        role: 'Creator & Developer',
         shortDesc:
-          'A centralized web portal streamlining student document submissions, advisor approvals, and status tracking.',
+          'Local-first Brave browser extension (Manifest V3) for managing daily tasks privately without cloud dependencies.',
         fullDesc:
-          'Designed to replace fragmented spreadsheet tracking in academic administration, this portal organizes student request forms, multi-step advisor reviews, and transparent status timelines in one clean dashboard.',
+          'A Manifest V3 browser extension built for Brave to handle daily task management entirely locally without the cloud. All task data is stored directly inside chrome.storage.local within the user’s browser profile—requiring no account, no external server, no telemetry, and no network connection.',
         highlights: [
-          'Modeled end-to-end approval states and role-based views for students, advisors, and staff.',
-          'Built responsive dashboard tables with instant status filtering and search.',
-          'Standardized document checklists to reduce incomplete administrative submissions.',
+          'Built on the Manifest V3 extension architecture specifically targeted for the Brave browser.',
+          'Stores all daily task data directly in chrome.storage.local inside the user’s local browser profile.',
+          'Operates strictly offline and locally with zero accounts, servers, telemetry, or network requests.',
         ],
-        techStack: ['React', 'Tailwind CSS', 'PostgreSQL', 'REST API'],
-        repoUrl: 'https://github.com/username/academic-workflow-portal', // TODO: ganti dengan URL repo asli
-        demoUrl: '', // TODO: isi URL live demo jika tersedia (kosongkan jika tidak ada)
+        techStack: ['TypeScript', 'Rust', 'CSS', 'JavaScript'],
+        repoUrl: 'https://github.com/RafifTamam/Kerjakan-Yuk',
+        demoUrl: '',
         themeVariant: 'violet-grid',
       },
       {
-        id: 'umkm-inventory-pos',
+        id: 'watchspin',
         code: 'PROJECT / 02',
-        title: 'SME Inventory & Sales Analytics System',
-        category: 'Business Process & Data Dashboard',
-        role: 'Full-Stack Developer',
+        title: 'WatchSpin',
+        category: 'Web Application / Entertainment',
+        role: 'Creator & Developer',
         shortDesc:
-          'Lightweight inventory monitoring and daily sales reporting dashboard tailored for small retail operations.',
+          'Web application for saving a movie and series wishlist and picking tonight’s watch through a weighted card roulette.',
         fullDesc:
-          'An operational dashboard that helps small business owners record daily transactions, monitor low-stock alerts automatically, and review weekly revenue summaries without complex ERP overhead.',
+          'A web application built to store personal movie and series wishlists while making it effortless to choose what to watch tonight using an interactive weighted card roulette mechanism.',
         highlights: [
-          'Designed normalized relational schema covering products, stock movements, and sales receipts.',
-          'Implemented low-stock threshold indicators and concise daily/weekly performance summaries.',
-          'Focused on fast keyboard-friendly transaction entry for cashier workflows.',
+          'Manages personal watch wishlists covering both movies and series in one clean web interface.',
+          'Selects tonight’s watch from the saved list through an interactive weighted card roulette mechanism.',
+          'Crafted as a fast, lightweight client-side web application using vanilla JavaScript, CSS, and HTML.',
         ],
-        techStack: ['JavaScript', 'Node.js', 'MySQL', 'Chart.js'],
-        repoUrl: 'https://github.com/username/umkm-inventory-pos', // TODO: ganti dengan URL repo asli
-        demoUrl: '',
-        themeVariant: 'midnight-terminal',
-      },
-      {
-        id: 'campus-event-hub',
-        code: 'PROJECT / 03',
-        title: 'Student Organization Event & Attendance Hub',
-        category: 'Campus Organization Platform',
-        role: 'Project Lead & Web Developer',
-        shortDesc:
-          'Event registration, participant verification, and digital certificate distribution hub for student seminars.',
-        fullDesc:
-          'Built to support campus organization committees in managing seminar registrations, quick check-in verification on event day, and structured post-event participant exports.',
-        highlights: [
-          'Streamlined participant registration flow with automated confirmation details.',
-          'Created committee view for real-time attendance tracking and participant lookup.',
-          'Reduced manual data cleaning before issuing participant certificates.',
-        ],
-        techStack: ['React', 'Vite', 'Supabase', 'Tailwind CSS'],
-        repoUrl: 'https://github.com/username/campus-event-hub', // TODO: ganti dengan URL repo asli
-        demoUrl: '',
+        techStack: ['JavaScript', 'CSS', 'HTML'],
+        repoUrl: 'https://github.com/RafifTamam/WatchSpin',
+        demoUrl: 'https://watchspin.vercel.app/',
         themeVariant: 'nebula-circuit',
-      },
-      {
-        id: 'developer-portfolio-v2',
-        code: 'PROJECT / 04',
-        title: 'GitHub-Inspired Bilingual Developer Portfolio',
-        category: 'Frontend Architecture & UI System',
-        role: 'Designer & Frontend Engineer',
-        shortDesc:
-          'Personal digital identity dashboard built with a dark midnight-violet design system and instant EN/ID localization.',
-        fullDesc:
-          'A complete redesign of my personal profile from a single-column link page into a structured two-column developer portfolio featuring centralized bilingual content, accessible modal inspection, and automated GitHub Pages deployment.',
-        highlights: [
-          'Architected single-source bilingual data layer (EN/ID) decoupled from UI components.',
-          'Crafted custom Midnight Dark + Violet token system with smooth keyboard-accessible interactions.',
-          'Configured zero-backend static build ready for automated GitHub Pages CI/CD.',
-        ],
-        techStack: ['React', 'Vite', 'Tailwind CSS', 'GitHub Actions'],
-        repoUrl: 'https://github.com/username/projek-profil', // TODO: ganti dengan URL repo asli
-        demoUrl: 'https://username.github.io', // TODO: ganti dengan URL GitHub Pages asli
-        themeVariant: 'lunar-horizon',
       },
     ],
 
@@ -266,7 +225,7 @@ export const content = {
       copied: 'Copied!',
       projectsSectionTitle: 'Featured Projects',
       projectsSectionSubtitle:
-        'Selected academic, organizational, and technical builds.',
+        'Selected software projects and practical technical builds.',
       certificationsSectionTitle: 'Certifications & Training',
       certificationsSectionSubtitle:
         'Verified courses, workshops, and foundational credentials.',
@@ -346,87 +305,46 @@ export const content = {
       ],
     },
 
-    // TODO: Ganti keempat proyek placeholder di bawah ini dengan proyek asli Anda
     projects: [
       {
-        id: 'academic-workflow-portal',
+        id: 'kerjakan-yuk',
         code: 'PROJECT / 01',
-        title: 'Portal Alur Administrasi & Pengajuan Akademik',
-        category: 'Aplikasi Web Sistem Informasi',
-        role: 'System Analyst & Frontend Developer',
+        title: 'Kerjakan-Yuk',
+        category: 'Ekstensi Browser / Produktivitas',
+        role: 'Creator & Developer',
         shortDesc:
-          'Portal web terpusat untuk merapikan pengajuan dokumen mahasiswa, persetujuan dosen pembimbing, dan pelacakan status.',
+          'Ekstensi browser Brave (Manifest V3) untuk manajemen tugas harian secara lokal sepenuhnya tanpa ketergantungan cloud.',
         fullDesc:
-          'Dirancang untuk menggantikan pencatatan spreadsheet yang terpisah-pisah dalam administrasi akademik. Portal ini menyatukan formulir pengajuan mahasiswa, peninjauan bertahap, serta riwayat status yang transparan dalam satu antarmuka.',
+          'Ekstensi browser Brave berbasis Manifest V3 yang dirancang untuk manajemen tugas harian secara lokal tanpa cloud. Seluruh data tugas disimpan langsung di chrome.storage.local pada profil browser pengguna — bekerja sepenuhnya mandiri tanpa akun, tanpa server, tanpa telemetri, dan tanpa koneksi jaringan.',
         highlights: [
-          'Memodelkan alur status persetujuan dan tampilan berbasis peran untuk mahasiswa, pembimbing, dan staf.',
-          'Membangun tabel dashboard responsif dengan fitur pencarian dan filter status instan.',
-          'Menstandarkan daftar kelengkapan berkas guna menekan kesalahan pengajuan administrasi.',
+          'Dibangun menggunakan arsitektur ekstensi Manifest V3 yang ditujukan untuk browser Brave.',
+          'Menyimpan seluruh data tugas harian secara lokal melalui chrome.storage.local langsung pada profil browser pengguna.',
+          'Beroperasi privat tanpa cloud: tanpa registrasi akun, tanpa server eksternal, tanpa telemetri, dan tanpa koneksi jaringan.',
         ],
-        techStack: ['React', 'Tailwind CSS', 'PostgreSQL', 'REST API'],
-        repoUrl: 'https://github.com/username/academic-workflow-portal', // TODO: ganti dengan URL repo asli
-        demoUrl: '', // TODO: isi URL live demo jika tersedia
+        techStack: ['TypeScript', 'Rust', 'CSS', 'JavaScript'],
+        repoUrl: 'https://github.com/RafifTamam/Kerjakan-Yuk',
+        demoUrl: '',
         themeVariant: 'violet-grid',
       },
       {
-        id: 'umkm-inventory-pos',
+        id: 'watchspin',
         code: 'PROJECT / 02',
-        title: 'Sistem Inventaris & Analitik Penjualan UMKM',
-        category: 'Proses Bisnis & Dashboard Data',
-        role: 'Full-Stack Developer',
+        title: 'WatchSpin',
+        category: 'Aplikasi Web / Hiburan',
+        role: 'Creator & Developer',
         shortDesc:
-          'Dashboard pemantauan stok barang dan laporan penjualan harian yang ringan untuk operasional ritel skala kecil.',
+          'Aplikasi web untuk menyimpan wishlist film dan series serta memilih tontonan malam ini menggunakan weighted card roulette.',
         fullDesc:
-          'Dashboard operasional yang membantu pelaku usaha kecil mencatat transaksi harian, memantau peringatan stok menipis secara otomatis, dan meninjau ringkasan pendapatan mingguan tanpa kerumitan sistem ERP besar.',
+          'Aplikasi web untuk menyimpan dan merapikan daftar keinginan (wishlist) film maupun series, lalu membantu memilih tontonan malam ini secara interaktif menggunakan mekanisme weighted card roulette.',
         highlights: [
-          'Merancang skema basis data relasional ternormalisasi untuk produk, mutasi stok, dan nota penjualan.',
-          'Mengimplementasikan indikator batas stok minimum serta ringkasan performa harian/mingguan.',
-          'Mengoptimalkan kecepatan input transaksi agar nyaman digunakan pada alur kasir.',
+          'Menyimpan dan mengelola daftar wishlist tontonan untuk kategori film dan series dalam satu antarmuka web.',
+          'Menentukan pilihan tontonan malam ini dari daftar yang tersimpan menggunakan mekanisme weighted card roulette.',
+          'Dibangun ringan di sisi klien menggunakan JavaScript murni, CSS, dan HTML.',
         ],
-        techStack: ['JavaScript', 'Node.js', 'MySQL', 'Chart.js'],
-        repoUrl: 'https://github.com/username/umkm-inventory-pos', // TODO: ganti dengan URL repo asli
-        demoUrl: '',
-        themeVariant: 'midnight-terminal',
-      },
-      {
-        id: 'campus-event-hub',
-        code: 'PROJECT / 03',
-        title: 'Sistem Registrasi & Presensi Kegiatan Organisasi',
-        category: 'Platform Organisasi Kampus',
-        role: 'Project Lead & Web Developer',
-        shortDesc:
-          'Pusat pendaftaran acara, verifikasi kehadiran peserta, dan pengelolaan data sertifikat seminar kemahasiswaan.',
-        fullDesc:
-          'Dibangun untuk mendukung panitia organisasi kampus dalam mengelola pendaftaran seminar, mempercepat verifikasi kehadiran saat hari acara, serta mengekspor data peserta secara rapi.',
-        highlights: [
-          'Menyederhanakan alur registrasi peserta lengkap dengan detail konfirmasi otomatis.',
-          'Menyediakan tampilan panitia untuk pemantauan kehadiran real-time dan pencarian peserta.',
-          'Mengurangi pekerjaan pembersihan data manual sebelum penerbitan sertifikat acara.',
-        ],
-        techStack: ['React', 'Vite', 'Supabase', 'Tailwind CSS'],
-        repoUrl: 'https://github.com/username/campus-event-hub', // TODO: ganti dengan URL repo asli
-        demoUrl: '',
+        techStack: ['JavaScript', 'CSS', 'HTML'],
+        repoUrl: 'https://github.com/RafifTamam/WatchSpin',
+        demoUrl: 'https://watchspin.vercel.app/',
         themeVariant: 'nebula-circuit',
-      },
-      {
-        id: 'developer-portfolio-v2',
-        code: 'PROJECT / 04',
-        title: 'Portofolio Developer Bilingual Bergaya GitHub',
-        category: 'Arsitektur Frontend & Sistem UI',
-        role: 'Designer & Frontend Engineer',
-        shortDesc:
-          'Dashboard identitas digital personal dengan sistem desain gelap-ungu dan lokalisasi instan EN/ID.',
-        fullDesc:
-          'Perombakan menyeluruh web profil personal dari halaman tautan satu kolom menjadi portofolio developer dua kolom yang terstruktur, dilengkapi pusat data bilingual, modal detail proyek aksesibel, dan deployment otomatis GitHub Pages.',
-        highlights: [
-          'Merancang arsitektur lapisan data bilingual terpusat (EN/ID) yang terpisah dari komponen UI.',
-          'Membangun sistem token warna Midnight Dark + Violet dengan interaksi halus dan ramah aksesibilitas.',
-          'Mengonfigurasi build statis tanpa backend yang siap di-deploy otomatis via GitHub Actions.',
-        ],
-        techStack: ['React', 'Vite', 'Tailwind CSS', 'GitHub Actions'],
-        repoUrl: 'https://github.com/username/projek-profil', // TODO: ganti dengan URL repo asli
-        demoUrl: 'https://username.github.io', // TODO: ganti dengan URL GitHub Pages asli
-        themeVariant: 'lunar-horizon',
       },
     ],
 
@@ -475,7 +393,7 @@ export const content = {
       copied: 'Tersalin!',
       projectsSectionTitle: 'Proyek Pilihan',
       projectsSectionSubtitle:
-        'Kumpulan proyek akademik, organisasi, dan eksplorasi teknis.',
+        'Kumpulan proyek perangkat lunak dan eksplorasi teknis pilihan.',
       certificationsSectionTitle: 'Sertifikasi & Pelatihan',
       certificationsSectionSubtitle:
         'Kursus terverifikasi, lokakarya, dan kredensial kompetensi dasar.',
