@@ -158,9 +158,12 @@ export default function Sidebar({ profile, ui }) {
               <img
                 src={avatarSrc}
                 alt={profile?.avatarAlt || profile?.name || 'Avatar'}
+                width={144}
+                height={144}
+                decoding="async"
+                loading="eager"
                 onError={() => setImgError(true)}
                 className="h-full w-full object-cover"
-                loading="eager"
               />
             ) : (
               <span
@@ -173,13 +176,13 @@ export default function Sidebar({ profile, ui }) {
           </div>
 
           <div className="min-w-0 space-y-1">
-            <h1 className="text-lg sm:text-xl font-bold tracking-tight text-[#f0f6fc] leading-snug">
+            <h1 className="text-lg sm:text-xl font-bold tracking-tight text-[#f0f6fc] leading-snug break-words">
               {profile?.name}
             </h1>
-            <p className="font-mono text-xs sm:text-sm text-[#8b949e]">
+            <p className="font-mono text-xs sm:text-sm text-[#8b949e] truncate">
               @{profile?.username}
             </p>
-            <p className="pt-1 text-xs sm:text-sm text-[#c9d1d9] leading-relaxed">
+            <p className="pt-1 text-xs sm:text-sm text-[#c9d1d9] leading-relaxed break-words">
               {profile?.bio}
             </p>
           </div>
@@ -235,7 +238,7 @@ export default function Sidebar({ profile, ui }) {
                       onClick={() => handleCopyEmail(emailValue)}
                       title={ui?.copyEmail}
                       aria-label={`${ui?.copyEmail || 'Copy Email'}: ${emailValue}`}
-                      className={`group flex-1 min-w-0 flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]/60 ${
+                      className={`group flex-1 min-w-0 flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22] ${
                         copied
                           ? 'border-[#a855f7]/70 bg-[#a855f7]/15 text-[#f0f6fc]'
                           : 'border-[#262b36] bg-[#0d1117]/70 text-[#f0f6fc] hover:border-[#a855f7]/50 hover:bg-[#13161f]'
@@ -271,7 +274,9 @@ export default function Sidebar({ profile, ui }) {
 
                       <span className="shrink-0 text-[#8b949e] group-hover:text-[#c084fc] transition-colors duration-150">
                         {copied ? (
-                          <span className="sr-only">{ui?.copied}</span>
+                          <span className="sr-only" role="status" aria-live="polite">
+                            {ui?.copied}
+                          </span>
                         ) : (
                           <Copy className="h-3.5 w-3.5" aria-hidden="true" />
                         )}
@@ -282,7 +287,7 @@ export default function Sidebar({ profile, ui }) {
                       href={link.url}
                       title={`mailto:${emailValue}`}
                       aria-label={`${link.label} (${emailValue})`}
-                      className="shrink-0 inline-flex items-center justify-center rounded-lg border border-[#262b36] bg-[#0d1117]/70 px-2.5 text-[#8b949e] hover:text-[#f0f6fc] hover:border-[#a855f7]/50 hover:bg-[#13161f] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]/60"
+                      className="shrink-0 inline-flex items-center justify-center rounded-lg border border-[#262b36] bg-[#0d1117]/70 px-2.5 text-[#8b949e] hover:text-[#f0f6fc] hover:border-[#a855f7]/50 hover:bg-[#13161f] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22]"
                     >
                       <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
                     </a>
@@ -296,7 +301,7 @@ export default function Sidebar({ profile, ui }) {
                   href={link.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-2 rounded-lg border border-[#262b36] bg-[#0d1117]/70 px-3 py-2 text-[#f0f6fc] hover:border-[#a855f7]/50 hover:bg-[#13161f] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]/60"
+                  className="group flex items-center justify-between gap-2 rounded-lg border border-[#262b36] bg-[#0d1117]/70 px-3 py-2 text-[#f0f6fc] hover:border-[#a855f7]/50 hover:bg-[#13161f] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22]"
                 >
                   <span className="min-w-0 flex items-center gap-2.5">
                     <Icon
@@ -324,12 +329,12 @@ export default function Sidebar({ profile, ui }) {
 
         {/* Secondary Personal Social Links (Subtle / Muted) */}
         {profile?.socialLinks?.length > 0 && (
-          <div className="mt-4 pt-3.5 border-t border-[#262b36] flex items-center justify-between gap-2">
+          <div className="mt-4 pt-3.5 border-t border-[#262b36] flex flex-wrap items-center justify-between gap-2">
             <span className="font-mono text-[11px] text-[#8b949e]">
               {ui?.socialLinksTitle}
             </span>
 
-            <div className="flex items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1.5">
               {profile.socialLinks.map((social) => {
                 const Icon = LINK_ICONS[social.id] || ArrowUpRight;
 
@@ -341,9 +346,9 @@ export default function Sidebar({ profile, ui }) {
                     rel="noopener noreferrer"
                     title={`${social.label} (${social.handle})`}
                     aria-label={`${social.label} (${social.handle})`}
-                    className="inline-flex items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-xs text-[#8b949e] hover:text-[#c084fc] hover:bg-[#0d1117]/60 hover:border-[#262b36] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]/60"
+                    className="inline-flex items-center gap-1.5 rounded-md border border-transparent px-2 py-1 text-xs text-[#8b949e] hover:text-[#c084fc] hover:bg-[#0d1117]/60 hover:border-[#262b36] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22]"
                   >
-                    <Icon className="h-3.5 w-3.5 shrink-0" />
+                    <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
                     <span className="text-[11px] font-medium">
                       {social.label}
                     </span>

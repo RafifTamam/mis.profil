@@ -82,7 +82,8 @@ export default function Certifications({ certifications = [], ui }) {
                 href={cert.credentialUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 rounded-lg border border-[#262b36] bg-[#13161f] px-3 py-2 font-mono text-xs font-medium text-[#c9d1d9] transition-colors duration-150 hover:border-purple-500/60 hover:bg-[#a855f7]/15 hover:text-[#f0f6fc] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]/60"
+                aria-label={`${ui?.verifyCredential || 'Verify Credential'}: ${cert.title}`}
+                className="shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 rounded-lg border border-[#262b36] bg-[#13161f] px-3 py-2 font-mono text-xs font-medium text-[#c9d1d9] transition-colors duration-150 hover:border-purple-500/60 hover:bg-[#a855f7]/15 hover:text-[#f0f6fc] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22]"
               >
                 <span>{ui?.verifyCredential}</span>
                 <ArrowUpRight

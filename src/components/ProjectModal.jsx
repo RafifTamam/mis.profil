@@ -4,6 +4,7 @@ import { ProjectIllustration } from './Projects';
 
 export default function ProjectModal({ project, ui, onClose }) {
   const [isVisible, setIsVisible] = useState(false);
+  const modalPanelRef = useRef(null);
   const closeButtonRef = useRef(null);
   const previousFocusRef = useRef(null);
 
@@ -46,7 +47,7 @@ export default function ProjectModal({ project, ui, onClose }) {
     };
   }, [isOpen]);
 
-  // Close modal on Escape key press
+  // Close modal on Escape key press & trap Tab focus within dialog
   useEffect(() => {
     if (!isOpen) return undefined;
 
@@ -54,6 +55,25 @@ export default function ProjectModal({ project, ui, onClose }) {
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose?.();
+        return;
+      }
+
+      if (event.key === 'Tab' && modalPanelRef.current) {
+        const focusableElements = modalPanelRef.current.querySelectorAll(
+          'a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        );
+        if (focusableElements.length === 0) return;
+
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+
+        if (event.shiftKey && document.activeElement === firstElement) {
+          event.preventDefault();
+          lastElement.focus();
+        } else if (!event.shiftKey && document.activeElement === lastElement) {
+          event.preventDefault();
+          firstElement.focus();
+        }
       }
     };
 
@@ -75,21 +95,22 @@ export default function ProjectModal({ project, ui, onClose }) {
       aria-modal="true"
       aria-labelledby={titleId}
       onClick={() => onClose?.()}
-      className={`fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 backdrop-blur-sm transition-opacity duration-150 ease-out ${
+      className={`fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-black/75 backdrop-blur-sm transition-opacity duration-150 ease-out motion-reduce:transition-none ${
         isVisible ? 'opacity-100' : 'opacity-0'
       }`}
     >
       {/* Modal Panel */}
       <div
+        ref={modalPanelRef}
         onClick={(e) => e.stopPropagation()}
-        className={`relative w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden rounded-xl border border-[#262b36] bg-[#13161f] shadow-2xl transition-all duration-150 ease-out ${
+        className={`relative w-full max-w-2xl max-h-[88vh] flex flex-col overflow-hidden rounded-xl border border-[#262b36] bg-[#13161f] shadow-2xl transition-all duration-150 ease-out motion-reduce:transition-none motion-reduce:transform-none ${
           isVisible
             ? 'opacity-100 scale-100 translate-y-0'
             : 'opacity-0 scale-[0.98] translate-y-1'
         }`}
       >
         {/* Modal Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[#262b36] bg-[#161b22]/85 px-5 py-4 sm:px-6">
+        <div className="flex items-start justify-between gap-4 border-b border-[#262b36] bg-[#161b22]/85 px-4 py-3.5 sm:px-6 sm:py-4">
           <div className="min-w-0 space-y-1">
             {project.code && (
               <span className="inline-flex items-center rounded-md border border-[#a855f7]/35 bg-[#a855f7]/15 px-2 py-0.5 font-mono text-[11px] font-medium tracking-wider text-[#e9d5ff]">
@@ -99,7 +120,7 @@ export default function ProjectModal({ project, ui, onClose }) {
 
             <h2
               id={titleId}
-              className="text-lg sm:text-xl font-bold tracking-tight text-[#f0f6fc] leading-snug"
+              className="text-lg sm:text-xl font-bold tracking-tight text-[#f0f6fc] leading-snug break-words"
             >
               {project.title}
             </h2>
@@ -117,14 +138,14 @@ export default function ProjectModal({ project, ui, onClose }) {
             onClick={() => onClose?.()}
             aria-label={ui?.close || 'Close'}
             title={ui?.close || 'Close'}
-            className="shrink-0 inline-flex items-center justify-center rounded-lg border border-[#262b36] bg-[#13161f] p-2 text-[#8b949e] hover:border-purple-500/50 hover:text-[#f0f6fc] transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]/60"
+            className="shrink-0 inline-flex items-center justify-center rounded-lg border border-[#262b36] bg-[#13161f] p-2 text-[#8b949e] hover:border-purple-500/50 hover:text-[#f0f6fc] transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22]"
           >
             <X className="h-4 w-4" aria-hidden="true" />
           </button>
         </div>
 
         {/* Scrollable Modal Body */}
-        <div className="overflow-y-auto px-5 py-5 sm:px-6 space-y-5">
+        <div className="overflow-y-auto overscroll-contain px-4 py-4 sm:px-6 sm:py-5 space-y-5">
           {/* Mini Project Illustration Banner */}
           <div className="relative h-32 sm:h-40 w-full overflow-hidden rounded-xl border border-[#a855f7]/25 bg-gradient-to-br from-[#1a1025] via-[#221437] to-[#2d1b4e]">
             <ProjectIllustration variant={project.themeVariant} />
@@ -197,14 +218,14 @@ export default function ProjectModal({ project, ui, onClose }) {
         </div>
 
         {/* Modal Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#262b36] bg-[#161b22]/75 px-5 py-3.5 sm:px-6">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#262b36] bg-[#161b22]/75 px-4 py-3.5 sm:px-6">
           <div className="flex flex-wrap items-center gap-2">
             {hasRepo && (
               <a
                 href={project.repoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg bg-[#a855f7] hover:bg-purple-500 px-3.5 py-2 text-xs font-medium text-white transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c084fc]"
+                className="inline-flex items-center gap-1.5 rounded-lg bg-[#a855f7] hover:bg-purple-500 px-3.5 py-2 text-xs font-medium text-white transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22]"
               >
                 <span>{ui?.viewRepository}</span>
                 <ArrowUpRight
@@ -219,7 +240,7 @@ export default function ProjectModal({ project, ui, onClose }) {
                 href={project.demoUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-lg border border-[#a855f7]/45 bg-[#a855f7]/15 hover:bg-[#a855f7]/25 px-3.5 py-2 text-xs font-medium text-[#e9d5ff] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]/60"
+                className="inline-flex items-center gap-1.5 rounded-lg border border-[#a855f7]/45 bg-[#a855f7]/15 hover:bg-[#a855f7]/25 px-3.5 py-2 text-xs font-medium text-[#e9d5ff] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22]"
               >
                 <span>{ui?.liveDemo}</span>
                 <ArrowUpRight
@@ -233,7 +254,7 @@ export default function ProjectModal({ project, ui, onClose }) {
           <button
             type="button"
             onClick={() => onClose?.()}
-            className="inline-flex items-center justify-center rounded-lg border border-[#262b36] bg-[#13161f] hover:border-purple-500/50 px-3.5 py-2 font-mono text-xs font-medium text-[#c9d1d9] hover:text-[#f0f6fc] transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]/60"
+            className="inline-flex items-center justify-center rounded-lg border border-[#262b36] bg-[#13161f] hover:border-purple-500/50 px-3.5 py-2 font-mono text-xs font-medium text-[#c9d1d9] hover:text-[#f0f6fc] transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22]"
           >
             {ui?.close}
           </button>

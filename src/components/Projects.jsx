@@ -399,12 +399,21 @@ export default function Projects({ projects = [], ui, onSelectProject }) {
           return (
             <article
               key={project.id}
+              tabIndex={0}
+              aria-label={`${project.title} — ${ui?.viewDetails || 'View details'}`}
               onClick={() => onSelectProject?.(project)}
-              className="group rounded-xl border border-[#262b36] bg-[#161b22] overflow-hidden flex flex-col cursor-pointer transition-all duration-150 ease-out hover:border-purple-500/50 hover:shadow-[0_0_24px_-6px_rgba(168,85,247,0.28)]"
+              onKeyDown={(e) => {
+                if (e.target !== e.currentTarget) return;
+                if (e.key === 'Enter' || e.key === ' ') {
+                  e.preventDefault();
+                  onSelectProject?.(project);
+                }
+              }}
+              className="group rounded-xl border border-[#262b36] bg-[#161b22] overflow-hidden flex flex-col cursor-pointer transition-all duration-150 ease-out hover:border-purple-500/50 hover:shadow-[0_0_24px_-6px_rgba(168,85,247,0.28)] focus:outline-none focus-visible:border-[#a855f7] focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#13161f]"
             >
               {/* Top Visual / Vector Thumbnail Area */}
               <div className="relative h-36 sm:h-40 w-full overflow-hidden border-b border-[#262b36] bg-gradient-to-br from-[#1a1025] via-[#221437] to-[#2d1b4e]">
-                <div className="h-full w-full transition-transform duration-150 ease-out group-hover:scale-[1.02]">
+                <div className="h-full w-full transition-transform duration-150 ease-out group-hover:scale-[1.02] motion-reduce:transform-none">
                   <ProjectIllustration variant={project.themeVariant} />
                 </div>
 
@@ -455,8 +464,9 @@ export default function Projects({ projects = [], ui, onSelectProject }) {
                           href={project.repoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`${ui?.viewRepository || 'View repository'}: ${project.title}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#a855f7] hover:bg-purple-500 px-3 py-1.5 text-xs font-medium text-white transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#c084fc]"
+                          className="inline-flex items-center gap-1.5 rounded-lg bg-[#a855f7] hover:bg-purple-500 px-3 py-1.5 text-xs font-medium text-white transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22]"
                         >
                           <span>{ui?.viewRepository}</span>
                           <ArrowUpRight
@@ -471,8 +481,9 @@ export default function Projects({ projects = [], ui, onSelectProject }) {
                           href={project.demoUrl}
                           target="_blank"
                           rel="noopener noreferrer"
+                          aria-label={`${ui?.liveDemo || 'Live Demo'}: ${project.title}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="inline-flex items-center gap-1 rounded-lg border border-[#a855f7]/40 bg-[#a855f7]/15 hover:bg-[#a855f7]/25 px-2.5 py-1.5 text-xs font-medium text-[#e9d5ff] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]/60"
+                          className="inline-flex items-center gap-1 rounded-lg border border-[#a855f7]/40 bg-[#a855f7]/15 hover:bg-[#a855f7]/25 px-2.5 py-1.5 text-xs font-medium text-[#e9d5ff] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22]"
                         >
                           <span>{ui?.liveDemo}</span>
                           <ArrowUpRight
@@ -485,11 +496,12 @@ export default function Projects({ projects = [], ui, onSelectProject }) {
 
                     <button
                       type="button"
+                      aria-label={`${ui?.viewDetails || 'View details'}: ${project.title}`}
                       onClick={(e) => {
                         e.stopPropagation();
                         onSelectProject?.(project);
                       }}
-                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#262b36] bg-[#13161f] hover:border-purple-500/50 px-2.5 py-1.5 font-mono text-[11px] font-medium text-[#c9d1d9] hover:text-[#f0f6fc] transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]/60"
+                      className="inline-flex items-center gap-1.5 rounded-lg border border-[#262b36] bg-[#13161f] hover:border-purple-500/50 px-2.5 py-1.5 font-mono text-[11px] font-medium text-[#c9d1d9] hover:text-[#f0f6fc] transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22]"
                     >
                       <Eye
                         className="h-3.5 w-3.5 shrink-0 text-[#c084fc]"

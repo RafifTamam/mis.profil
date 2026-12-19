@@ -123,12 +123,12 @@ export default function HeroBanner({ hero, profile }) {
     >
       {/* Top GitHub README Header Bar */}
       <div className="flex items-center justify-between gap-2 border-b border-[#262b36] bg-[#161b22]/75 px-4 sm:px-6 py-2.5">
-        <div className="inline-flex items-center gap-2 font-mono text-xs text-[#8b949e]">
+        <div className="min-w-0 inline-flex items-center gap-2 font-mono text-xs text-[#8b949e]">
           <FileCode2
             className="h-3.5 w-3.5 shrink-0 text-[#c084fc]"
             aria-hidden="true"
           />
-          <span>
+          <span className="truncate">
             {profile?.username || 'rafiftamam'}{' '}
             <span className="text-[#8b949e]/60">/</span>{' '}
             <span className="text-[#f0f6fc]/90">README.md</span>
@@ -136,7 +136,7 @@ export default function HeroBanner({ hero, profile }) {
         </div>
 
         <span
-          className="h-2 w-2 rounded-full bg-[#a855f7]/80"
+          className="h-2 w-2 shrink-0 rounded-full bg-[#a855f7]/80"
           aria-hidden="true"
         />
       </div>
@@ -195,12 +195,12 @@ export default function HeroBanner({ hero, profile }) {
           {hero?.splitBadges?.map((badge) => (
             <span
               key={badge.label}
-              className="inline-flex items-center overflow-hidden rounded-md border border-[#262b36] font-mono text-[11px] leading-none"
+              className="max-w-full inline-flex items-center overflow-hidden rounded-md border border-[#262b36] font-mono text-[11px] leading-none"
             >
-              <span className="bg-[#161b22] px-2.5 py-1.5 text-[#8b949e]">
+              <span className="shrink-0 bg-[#161b22] px-2.5 py-1.5 text-[#8b949e]">
                 {badge.label}
               </span>
-              <span className="border-l border-[#a855f7]/30 bg-[#a855f7]/15 px-2.5 py-1.5 font-medium text-[#d8b4fe]">
+              <span className="min-w-0 truncate border-l border-[#a855f7]/30 bg-[#a855f7]/15 px-2.5 py-1.5 font-medium text-[#d8b4fe]">
                 {badge.value}
               </span>
             </span>
@@ -217,16 +217,18 @@ export default function HeroBanner({ hero, profile }) {
                 href={link.url}
                 target={isExternal ? '_blank' : undefined}
                 rel={isExternal ? 'noopener noreferrer' : undefined}
-                className="group inline-flex items-center overflow-hidden rounded-md border border-[#262b36] hover:border-[#a855f7]/50 font-mono text-[11px] leading-none transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]/60"
+                className="group max-w-full inline-flex items-center overflow-hidden rounded-md border border-[#262b36] hover:border-[#a855f7]/50 font-mono text-[11px] leading-none transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#13161f]"
               >
-                <span className="inline-flex items-center gap-1.5 bg-[#161b22] px-2.5 py-1.5 text-[#8b949e] group-hover:text-[#f0f6fc] transition-colors duration-150">
+                <span className="shrink-0 inline-flex items-center gap-1.5 bg-[#161b22] px-2.5 py-1.5 text-[#8b949e] group-hover:text-[#f0f6fc] transition-colors duration-150">
                   {Icon && (
                     <Icon className="h-3 w-3 shrink-0" aria-hidden="true" />
                   )}
                   <span>{link.label.toLowerCase()}</span>
                 </span>
-                <span className="inline-flex items-center gap-1 border-l border-[#a855f7]/35 bg-[#2d1b4e]/75 group-hover:bg-[#a855f7]/30 px-2.5 py-1.5 font-medium text-[#e9d5ff] transition-colors duration-150">
-                  <span className="max-w-[180px] truncate">{link.handle}</span>
+                <span className="min-w-0 inline-flex items-center gap-1 border-l border-[#a855f7]/35 bg-[#2d1b4e]/75 group-hover:bg-[#a855f7]/30 px-2.5 py-1.5 font-medium text-[#e9d5ff] transition-colors duration-150">
+                  <span className="max-w-[155px] sm:max-w-[190px] truncate">
+                    {link.handle}
+                  </span>
                   <ArrowUpRight
                     className="h-3 w-3 shrink-0 text-[#c084fc]"
                     aria-hidden="true"

@@ -42,10 +42,10 @@ export default function Navbar({
       <div className="max-w-6xl mx-auto px-4 sm:px-6 h-14 flex items-center justify-between gap-3">
         {/* Left: GitHub Repository-Style Navigation Tabs */}
         <nav
-          aria-label="Primary navigation"
+          aria-label={lang === 'id' ? 'Navigasi utama' : 'Primary navigation'}
           className="min-w-0 flex-1 h-full overflow-x-auto [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden"
         >
-          <ul className="flex items-center gap-0.5 sm:gap-1.5 h-full">
+          <ul className="flex items-center gap-0.5 sm:gap-1.5 h-full px-0.5">
             {navItems.map((item) => {
               const Icon = NAV_ICONS[item.id] || BookOpen;
               const isActive = activeSection === item.id;
@@ -62,7 +62,7 @@ export default function Navbar({
                         : 'text-[#8b949e] font-medium hover:text-[#f0f6fc]'
                     }`}
                   >
-                    <span className="inline-flex items-center gap-1.5 sm:gap-2 rounded-md px-2.5 sm:px-3 py-1.5 transition-colors duration-150 group-hover:bg-[#161b22] group-focus-visible:ring-2 group-focus-visible:ring-[#a855f7]/60">
+                    <span className="inline-flex items-center gap-1.5 sm:gap-2 rounded-md px-2.5 sm:px-3 py-1.5 transition-colors duration-150 group-hover:bg-[#161b22] group-focus-visible:ring-2 group-focus-visible:ring-[#a855f7]">
                       <Icon
                         className={`h-4 w-4 shrink-0 transition-colors duration-150 ${
                           isActive
@@ -97,7 +97,7 @@ export default function Navbar({
             type="button"
             onClick={() => onChangeLang?.('id')}
             aria-pressed={lang === 'id'}
-            className={`px-2.5 py-1 rounded-md uppercase transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]/60 ${
+            className={`px-2.5 py-1 rounded-md uppercase transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-1 focus-visible:ring-offset-[#161b22] ${
               lang === 'id'
                 ? 'bg-[#a855f7] text-[#f0f6fc] font-semibold'
                 : 'text-[#8b949e] hover:text-[#f0f6fc]'
@@ -115,7 +115,7 @@ export default function Navbar({
             type="button"
             onClick={() => onChangeLang?.('en')}
             aria-pressed={lang === 'en'}
-            className={`px-2.5 py-1 rounded-md uppercase transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]/60 ${
+            className={`px-2.5 py-1 rounded-md uppercase transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-1 focus-visible:ring-offset-[#161b22] ${
               lang === 'en'
                 ? 'bg-[#a855f7] text-[#f0f6fc] font-semibold'
                 : 'text-[#8b949e] hover:text-[#f0f6fc]'

@@ -158,7 +158,14 @@ export default function App() {
     : null;
 
   return (
-    <div className="min-h-screen bg-[#0d1117] text-[#f0f6fc] flex flex-col">
+    <div className="min-h-screen bg-[#0d1117] text-[#f0f6fc] flex flex-col overflow-x-clip">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-4 focus:z-50 focus:rounded-lg focus:border focus:border-[#a855f7] focus:bg-[#161b22] focus:px-3.5 focus:py-2 focus:font-mono focus:text-xs focus:font-semibold focus:text-[#f0f6fc] focus:shadow-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]"
+      >
+        {lang === 'id' ? 'Lewati ke konten utama' : 'Skip to main content'}
+      </a>
+
       <Navbar
         navItems={t.nav}
         activeSection={activeSection}
@@ -174,7 +181,11 @@ export default function App() {
           <Sidebar profile={t.profile} ui={t.ui} />
 
           {/* Right Main Framed README.md Canvas */}
-          <main className="w-full min-w-0 flex-1">
+          <main
+            id="main-content"
+            tabIndex={-1}
+            className="w-full min-w-0 flex-1 focus:outline-none"
+          >
             <div className="rounded-xl border border-[#262b36] bg-[#13161f] [&>#overview]:rounded-t-xl [&>#overview]:rounded-b-none [&>#overview]:border-0">
               <HeroBanner hero={t.hero} profile={t.profile} />
               <About about={t.about} />
