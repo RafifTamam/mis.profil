@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import About from './components/About';
+import Certifications from './components/Certifications';
+import Footer from './components/Footer';
 import HeroBanner from './components/HeroBanner';
 import Navbar from './components/Navbar';
+import ProjectModal from './components/ProjectModal';
+import Projects from './components/Projects';
 import Sidebar from './components/Sidebar';
 import { content, DEFAULT_LANG, SUPPORTED_LANGS } from './data/content';
 
@@ -22,6 +27,7 @@ function getInitialLanguage() {
 export default function App() {
   const [lang, setLang] = useState(getInitialLanguage);
   const [activeSection, setActiveSection] = useState('overview');
+  const [selectedProject, setSelectedProject] = useState(null);
 
   const sectionEntriesRef = useRef({});
   const manualScrollLockRef = useRef(false);
@@ -31,6 +37,14 @@ export default function App() {
     if (SUPPORTED_LANGS.includes(nextLang)) {
       setLang(nextLang);
     }
+  }, []);
+
+  const handleSelectProject = useCallback((project) => {
+    setSelectedProject(project);
+  }, []);
+
+  const handleCloseProjectModal = useCallback(() => {
+    setSelectedProject(null);
   }, []);
 
   // Persist active language to localStorage & sync <html lang="...">
@@ -56,43 +70,64 @@ export default function App() {
     }, 650);
   }, []);
 
-  // Active section detection via IntersectionObserver
+  // Active section detection via IntersectionObserver + viewport scroll boundaries
   useEffect(() => {
+    const evaluateActiveSection = () => {
+      if (manualScrollLockRef.current) return;
+
+      const scrolledToBottom =
+        window.scrollY > 40 &&
+        window.innerHeight + window.scrollY >=
+          document.documentElement.scrollHeight - 24;
+
+      if (scrolledToBottom) {
+        setActiveSection(SECTION_IDS[SECTION_IDS.length - 1]);
+        return;
+      }
+
+      if (window.scrollY < 48) {
+        setActiveSection(SECTION_IDS[0]);
+        return;
+      }
+
+      const visibleIds = SECTION_IDS.filter(
+        (id) => sectionEntriesRef.current[id]?.isIntersecting
+      );
+
+      if (visibleIds.length === 0) return;
+
+      let bestId = visibleIds[0];
+      let bestScore = -Infinity;
+
+      visibleIds.forEach((id) => {
+        const entry = sectionEntriesRef.current[id];
+        const el = document.getElementById(id);
+        const top = el
+          ? el.getBoundingClientRect().top
+          : entry.boundingClientRect.top;
+        const topOffsetPenalty = Math.abs(top - 88) * 0.0015;
+        const score = entry.intersectionRatio - topOffsetPenalty;
+
+        if (score > bestScore) {
+          bestScore = score;
+          bestId = id;
+        }
+      });
+
+      setActiveSection(bestId);
+    };
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {
           sectionEntriesRef.current[entry.target.id] = entry;
         });
-
-        if (manualScrollLockRef.current) return;
-
-        const visibleIds = SECTION_IDS.filter(
-          (id) => sectionEntriesRef.current[id]?.isIntersecting
-        );
-
-        if (visibleIds.length === 0) return;
-
-        let bestId = visibleIds[0];
-        let bestScore = -Infinity;
-
-        visibleIds.forEach((id) => {
-          const entry = sectionEntriesRef.current[id];
-          const topOffsetPenalty =
-            Math.abs(entry.boundingClientRect.top - 88) * 0.0015;
-          const score = entry.intersectionRatio - topOffsetPenalty;
-
-          if (score > bestScore) {
-            bestScore = score;
-            bestId = id;
-          }
-        });
-
-        setActiveSection(bestId);
+        evaluateActiveSection();
       },
       {
         root: null,
         rootMargin: '-68px 0px -38% 0px',
-        threshold: [0, 0.15, 0.35, 0.6, 0.85, 1],
+        threshold: [0, 0.05, 0.1, 0.2, 0.35, 0.5, 0.75, 1],
       }
     );
 
@@ -103,8 +138,11 @@ export default function App() {
       }
     });
 
+    window.addEventListener('scroll', evaluateActiveSection, { passive: true });
+
     return () => {
       observer.disconnect();
+      window.removeEventListener('scroll', evaluateActiveSection);
       if (manualScrollTimerRef.current) {
         window.clearTimeout(manualScrollTimerRef.current);
       }
@@ -113,11 +151,11 @@ export default function App() {
 
   const t = content[lang] || content[DEFAULT_LANG];
 
-  const phase3Placeholders = [
-    { id: 'about', title: t.about.sectionTitle },
-    { id: 'projects', title: t.ui.projectsSectionTitle },
-    { id: 'certifications', title: t.ui.certificationsSectionTitle },
-  ];
+  // Ensure open modal always reflects active language data seamlessly
+  const activeModalProject = selectedProject
+    ? t.projects.find((item) => item.id === selectedProject.id) ||
+      selectedProject
+    : null;
 
   return (
     <div className="min-h-screen bg-[#0d1117] text-[#f0f6fc] flex flex-col">
@@ -135,35 +173,29 @@ export default function App() {
           {/* Left Sticky Profile Column */}
           <Sidebar profile={t.profile} ui={t.ui} />
 
-          {/* Right Main Framed Canvas */}
-          <main className="w-full min-w-0 flex-1 space-y-5">
-            <HeroBanner hero={t.hero} profile={t.profile} />
-
-            {/* Temporary Phase 3 Section Anchors for Smooth-Scroll & Active Tab Verification */}
-            {phase3Placeholders.map((section) => (
-              <section
-                key={section.id}
-                id={section.id}
-                aria-label={`Phase 3: ${section.title}`}
-                className="scroll-mt-20 rounded-xl border border-dashed border-[#262b36] bg-[#13161f]/75 px-5 py-7 sm:px-6 sm:py-8 flex items-center justify-between gap-3"
-              >
-                <div className="min-w-0 space-y-0.5">
-                  <h2 className="font-mono text-xs sm:text-sm font-medium text-[#c084fc] truncate">
-                    Phase 3: {section.title}
-                  </h2>
-                  <p className="font-mono text-[11px] text-[#8b949e]">
-                    #{section.id}
-                  </p>
-                </div>
-
-                <span className="shrink-0 rounded-md border border-[#262b36] bg-[#161b22] px-2.5 py-1 font-mono text-[11px] text-[#8b949e]">
-                  Phase 3
-                </span>
-              </section>
-            ))}
+          {/* Right Main Framed README.md Canvas */}
+          <main className="w-full min-w-0 flex-1">
+            <div className="rounded-xl border border-[#262b36] bg-[#13161f] [&>#overview]:rounded-t-xl [&>#overview]:rounded-b-none [&>#overview]:border-0">
+              <HeroBanner hero={t.hero} profile={t.profile} />
+              <About about={t.about} />
+              <Projects
+                projects={t.projects}
+                ui={t.ui}
+                onSelectProject={handleSelectProject}
+              />
+              <Certifications certifications={t.certifications} ui={t.ui} />
+            </div>
           </main>
         </div>
       </div>
+
+      <Footer ui={t.ui} profile={t.profile} />
+
+      <ProjectModal
+        project={activeModalProject}
+        ui={t.ui}
+        onClose={handleCloseProjectModal}
+      />
     </div>
   );
 }
