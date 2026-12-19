@@ -1,90 +1,169 @@
-import { useState } from 'react';
-import { CheckCircle2, Terminal } from 'lucide-react';
-import { content, DEFAULT_LANG } from './data/content';
+import { useCallback, useEffect, useRef, useState } from 'react';
+import HeroBanner from './components/HeroBanner';
+import Navbar from './components/Navbar';
+import Sidebar from './components/Sidebar';
+import { content, DEFAULT_LANG, SUPPORTED_LANGS } from './data/content';
+
+const LANG_STORAGE_KEY = 'rafif-portfolio-lang';
+const SECTION_IDS = ['overview', 'about', 'projects', 'certifications'];
+
+function getInitialLanguage() {
+  try {
+    const saved = window.localStorage.getItem(LANG_STORAGE_KEY);
+    if (saved && SUPPORTED_LANGS.includes(saved)) {
+      return saved;
+    }
+  } catch {
+    // Ignore storage access errors in restricted environments
+  }
+  return DEFAULT_LANG;
+}
 
 export default function App() {
-  const [lang, setLang] = useState(DEFAULT_LANG);
-  const t = content[lang];
+  const [lang, setLang] = useState(getInitialLanguage);
+  const [activeSection, setActiveSection] = useState('overview');
+
+  const sectionEntriesRef = useRef({});
+  const manualScrollLockRef = useRef(false);
+  const manualScrollTimerRef = useRef(null);
+
+  const handleChangeLang = useCallback((nextLang) => {
+    if (SUPPORTED_LANGS.includes(nextLang)) {
+      setLang(nextLang);
+    }
+  }, []);
+
+  // Persist active language to localStorage & sync <html lang="...">
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    try {
+      window.localStorage.setItem(LANG_STORAGE_KEY, lang);
+    } catch {
+      // Ignore storage write errors
+    }
+  }, [lang]);
+
+  const handleSelectSection = useCallback((sectionId) => {
+    setActiveSection(sectionId);
+    manualScrollLockRef.current = true;
+
+    if (manualScrollTimerRef.current) {
+      window.clearTimeout(manualScrollTimerRef.current);
+    }
+
+    manualScrollTimerRef.current = window.setTimeout(() => {
+      manualScrollLockRef.current = false;
+    }, 650);
+  }, []);
+
+  // Active section detection via IntersectionObserver
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          sectionEntriesRef.current[entry.target.id] = entry;
+        });
+
+        if (manualScrollLockRef.current) return;
+
+        const visibleIds = SECTION_IDS.filter(
+          (id) => sectionEntriesRef.current[id]?.isIntersecting
+        );
+
+        if (visibleIds.length === 0) return;
+
+        let bestId = visibleIds[0];
+        let bestScore = -Infinity;
+
+        visibleIds.forEach((id) => {
+          const entry = sectionEntriesRef.current[id];
+          const topOffsetPenalty =
+            Math.abs(entry.boundingClientRect.top - 88) * 0.0015;
+          const score = entry.intersectionRatio - topOffsetPenalty;
+
+          if (score > bestScore) {
+            bestScore = score;
+            bestId = id;
+          }
+        });
+
+        setActiveSection(bestId);
+      },
+      {
+        root: null,
+        rootMargin: '-68px 0px -38% 0px',
+        threshold: [0, 0.15, 0.35, 0.6, 0.85, 1],
+      }
+    );
+
+    SECTION_IDS.forEach((id) => {
+      const element = document.getElementById(id);
+      if (element) {
+        observer.observe(element);
+      }
+    });
+
+    return () => {
+      observer.disconnect();
+      if (manualScrollTimerRef.current) {
+        window.clearTimeout(manualScrollTimerRef.current);
+      }
+    };
+  }, []);
+
+  const t = content[lang] || content[DEFAULT_LANG];
+
+  const phase3Placeholders = [
+    { id: 'about', title: t.about.sectionTitle },
+    { id: 'projects', title: t.ui.projectsSectionTitle },
+    { id: 'certifications', title: t.ui.certificationsSectionTitle },
+  ];
 
   return (
-    <main className="min-h-screen bg-canvas text-primary flex items-center justify-center p-6">
-      <section className="w-full max-w-xl rounded-xl border border-subtle bg-surface p-6 sm:p-8 shadow-lg">
-        {/* Header Bar: Status Badge & Quick EN/ID Data Read Test */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-subtle">
-          <div className="inline-flex items-center gap-2 rounded-full border border-accent/30 bg-accent/10 px-3 py-1 text-xs font-mono text-accent-secondary">
-            <CheckCircle2 className="h-3.5 w-3.5 text-accent" />
-            <span>Phase 1 Foundation Ready</span>
-          </div>
+    <div className="min-h-screen bg-[#0d1117] text-[#f0f6fc] flex flex-col">
+      <Navbar
+        navItems={t.nav}
+        activeSection={activeSection}
+        onSelectSection={handleSelectSection}
+        lang={lang}
+        onChangeLang={handleChangeLang}
+        languageToggleLabel={t.ui.languageToggleLabel}
+      />
 
-          <div
-            className="inline-flex items-center rounded-lg border border-subtle bg-elevated p-0.5 font-mono text-xs"
-            aria-label={t.ui.languageToggleLabel}
-          >
-            {['en', 'id'].map((code) => (
-              <button
-                key={code}
-                type="button"
-                onClick={() => setLang(code)}
-                className={`px-2.5 py-1 rounded-md uppercase transition-colors duration-150 cursor-pointer ${
-                  lang === code
-                    ? 'bg-accent text-primary font-semibold'
-                    : 'text-muted hover:text-primary'
-                }`}
+      <div className="w-full max-w-6xl mx-auto flex-1 px-4 sm:px-6 py-6 sm:py-8">
+        <div className="flex flex-col lg:flex-row items-start gap-6 lg:gap-8">
+          {/* Left Sticky Profile Column */}
+          <Sidebar profile={t.profile} ui={t.ui} />
+
+          {/* Right Main Framed Canvas */}
+          <main className="w-full min-w-0 flex-1 space-y-5">
+            <HeroBanner hero={t.hero} profile={t.profile} />
+
+            {/* Temporary Phase 3 Section Anchors for Smooth-Scroll & Active Tab Verification */}
+            {phase3Placeholders.map((section) => (
+              <section
+                key={section.id}
+                id={section.id}
+                aria-label={`Phase 3: ${section.title}`}
+                className="scroll-mt-20 rounded-xl border border-dashed border-[#262b36] bg-[#13161f]/75 px-5 py-7 sm:px-6 sm:py-8 flex items-center justify-between gap-3"
               >
-                {code}
-              </button>
+                <div className="min-w-0 space-y-0.5">
+                  <h2 className="font-mono text-xs sm:text-sm font-medium text-[#c084fc] truncate">
+                    Phase 3: {section.title}
+                  </h2>
+                  <p className="font-mono text-[11px] text-[#8b949e]">
+                    #{section.id}
+                  </p>
+                </div>
+
+                <span className="shrink-0 rounded-md border border-[#262b36] bg-[#161b22] px-2.5 py-1 font-mono text-[11px] text-[#8b949e]">
+                  Phase 3
+                </span>
+              </section>
             ))}
-          </div>
+          </main>
         </div>
-
-        {/* Identity Preview from src/data/content.js */}
-        <div className="mt-6 space-y-2">
-          <p className="inline-flex items-center gap-1.5 font-mono text-xs text-accent-secondary">
-            <Terminal className="h-3.5 w-3.5" />
-            <span>{t.hero.terminalPrompt}</span>
-          </p>
-          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-primary">
-            {t.profile.name}
-          </h1>
-          <p className="text-sm text-muted">{t.profile.bio}</p>
-        </div>
-
-        {/* Content Layer Verification Summary */}
-        <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3 font-mono text-xs">
-          <div className="rounded-lg border border-subtle bg-elevated p-3">
-            <div className="text-muted">Nav Tabs</div>
-            <div className="mt-1 text-base font-semibold text-primary">
-              {t.nav.length}
-            </div>
-          </div>
-          <div className="rounded-lg border border-subtle bg-elevated p-3">
-            <div className="text-muted">Projects</div>
-            <div className="mt-1 text-base font-semibold text-primary">
-              {t.projects.length}
-            </div>
-          </div>
-          <div className="rounded-lg border border-subtle bg-elevated p-3">
-            <div className="text-muted">Certs</div>
-            <div className="mt-1 text-base font-semibold text-primary">
-              {t.certifications.length}
-            </div>
-          </div>
-          <div className="rounded-lg border border-subtle bg-elevated p-3">
-            <div className="text-muted">Active Lang</div>
-            <div className="mt-1 text-base font-semibold text-accent-secondary uppercase">
-              {lang}
-            </div>
-          </div>
-        </div>
-
-        {/* Nav Labels & Footer Sample Readout */}
-        <div className="mt-5 pt-4 border-t border-subtle flex flex-wrap items-center justify-between gap-2 text-xs text-muted">
-          <span className="font-mono">
-            {t.nav.map((item) => item.label).join(' · ')}
-          </span>
-          <span>{t.ui.footerCopyright}</span>
-        </div>
-      </section>
-    </main>
+      </div>
+    </div>
   );
 }
