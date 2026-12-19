@@ -180,41 +180,9 @@ export const content = {
       },
     ],
 
-    // TODO: Ganti keempat sertifikasi placeholder di bawah ini dengan sertifikasi asli Anda
-    certifications: [
-      {
-        id: 'cert-web-foundations',
-        title: 'Responsive Web Design & Modern Frontend Foundations',
-        issuer: 'Dicoding Indonesia', // TODO: ganti penyelenggara asli
-        year: '2025',
-        tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI'],
-        credentialUrl: 'https://example.com/verify/web-foundations', // TODO: ganti URL kredensial asli
-      },
-      {
-        id: 'cert-sql-database',
-        title: 'Relational Database Design & SQL Fundamentals',
-        issuer: 'Oracle Academy / Coursera', // TODO: ganti penyelenggara asli
-        year: '2025',
-        tags: ['SQL', 'ERD', 'Data Modeling'],
-        credentialUrl: 'https://example.com/verify/sql-database', // TODO: ganti URL kredensial asli
-      },
-      {
-        id: 'cert-system-analysis',
-        title: 'Information Systems Analysis & Business Process Modeling',
-        issuer: 'Academic & Professional Workshop', // TODO: ganti penyelenggara asli
-        year: '2024',
-        tags: ['UML', 'BPMN', 'System Design'],
-        credentialUrl: 'https://example.com/verify/system-analysis', // TODO: ganti URL kredensial asli
-      },
-      {
-        id: 'cert-git-software',
-        title: 'Version Control with Git & Collaborative Software Workflow',
-        issuer: 'GitHub / Progate', // TODO: ganti penyelenggara asli
-        year: '2024',
-        tags: ['Git', 'GitHub', 'CI/CD Basics'],
-        credentialUrl: 'https://example.com/verify/git-workflow', // TODO: ganti URL kredensial asli
-      },
-    ],
+    // TODO: tambahkan objek sertifikasi di sini saat sudah siap
+    /* { id, title, issuer, year, tags, credentialUrl } */
+    certifications: [],
 
     ui: {
       languageToggleLabel: 'Switch language',
@@ -229,6 +197,9 @@ export const content = {
       certificationsSectionTitle: 'Certifications & Training',
       certificationsSectionSubtitle:
         'Verified courses, workshops, and foundational credentials.',
+      certificationsEmptyTitle: 'Updating Soon',
+      certificationsEmptyDescription:
+        'Certifications & training records are currently being curated and will be added soon.',
       viewRepository: 'View repository',
       viewDetails: 'View details',
       liveDemo: 'Live Demo',
@@ -348,41 +319,9 @@ export const content = {
       },
     ],
 
-    // TODO: Ganti keempat sertifikasi placeholder di bawah ini dengan sertifikasi asli Anda
-    certifications: [
-      {
-        id: 'cert-web-foundations',
-        title: 'Responsive Web Design & Modern Frontend Foundations',
-        issuer: 'Dicoding Indonesia', // TODO: ganti penyelenggara asli
-        year: '2025',
-        tags: ['HTML5', 'CSS3', 'JavaScript', 'Responsive UI'],
-        credentialUrl: 'https://example.com/verify/web-foundations', // TODO: ganti URL kredensial asli
-      },
-      {
-        id: 'cert-sql-database',
-        title: 'Relational Database Design & SQL Fundamentals',
-        issuer: 'Oracle Academy / Coursera', // TODO: ganti penyelenggara asli
-        year: '2025',
-        tags: ['SQL', 'ERD', 'Data Modeling'],
-        credentialUrl: 'https://example.com/verify/sql-database', // TODO: ganti URL kredensial asli
-      },
-      {
-        id: 'cert-system-analysis',
-        title: 'Information Systems Analysis & Business Process Modeling',
-        issuer: 'Workshop Akademik & Profesional', // TODO: ganti penyelenggara asli
-        year: '2024',
-        tags: ['UML', 'BPMN', 'System Design'],
-        credentialUrl: 'https://example.com/verify/system-analysis', // TODO: ganti URL kredensial asli
-      },
-      {
-        id: 'cert-git-software',
-        title: 'Version Control with Git & Collaborative Software Workflow',
-        issuer: 'GitHub / Progate', // TODO: ganti penyelenggara asli
-        year: '2024',
-        tags: ['Git', 'GitHub', 'CI/CD Basics'],
-        credentialUrl: 'https://example.com/verify/git-workflow', // TODO: ganti URL kredensial asli
-      },
-    ],
+    // TODO: tambahkan objek sertifikasi di sini saat sudah siap
+    /* { id, title, issuer, year, tags, credentialUrl } */
+    certifications: [],
 
     ui: {
       languageToggleLabel: 'Ganti bahasa',
@@ -397,6 +336,9 @@ export const content = {
       certificationsSectionTitle: 'Sertifikasi & Pelatihan',
       certificationsSectionSubtitle:
         'Kursus terverifikasi, lokakarya, dan kredensial kompetensi dasar.',
+      certificationsEmptyTitle: 'Segera Menyusul',
+      certificationsEmptyDescription:
+        'Daftar sertifikasi & pelatihan sedang dalam proses kurasi dan akan segera menyusul.',
       viewRepository: 'Lihat repositori',
       viewDetails: 'Lihat detail',
       liveDemo: 'Demo Langsung',
