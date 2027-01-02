@@ -48,6 +48,21 @@
   }
 }
 
+@keyframes terminal-blink {
+  0%,
+  49% {
+    opacity: 1;
+  }
+  50%,
+  100% {
+    opacity: 0;
+  }
+}
+
+.animate-terminal-blink {
+  animation: terminal-blink 1.1s steps(1, end) infinite;
+}
+
 /* Accessibility: Respect system reduced-motion preference (PRD Section 5) */
 @media (prefers-reduced-motion: reduce) {
   html {

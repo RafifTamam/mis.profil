@@ -38,25 +38,36 @@ export default function Certifications({ certifications = [], ui }) {
         )}
       </div>
 
-      {/* Empty State or Horizontal Scannable Credential Cards */}
+      {/* Compact Horizontal Empty-State Banner or Credential Cards */}
       {items.length === 0 ? (
-        <div className="mt-4 rounded-xl border border-dashed border-[#262b36] bg-[#161b22]/60 px-4 py-7 sm:px-6 sm:py-8 text-center">
-          <div className="mx-auto flex max-w-md flex-col items-center">
-            <div className="mb-3 flex h-9 w-9 items-center justify-center rounded-lg border border-[#a855f7]/20 bg-[#a855f7]/10">
+        <div className="mt-4 rounded-xl border border-dashed border-[#262b36] bg-[#161b22]/55 px-4 py-3.5 sm:px-5 sm:py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="flex h-8 w-8 shrink-0 items-center justify-center rounded-lg border border-[#a855f7]/25 bg-[#a855f7]/10">
               <Clock
                 className="h-4 w-4 shrink-0 text-[#c084fc]"
                 aria-hidden="true"
               />
             </div>
 
-            <h3 className="font-mono text-xs sm:text-[13px] font-semibold tracking-wide text-[#f0f6fc]">
-              {ui?.certificationsEmptyTitle}
-            </h3>
-
-            <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#8b949e]">
-              {ui?.certificationsEmptyDescription}
-            </p>
+            <div className="min-w-0">
+              <h3 className="font-mono text-xs font-semibold tracking-wide text-[#f0f6fc]">
+                {ui?.certificationsEmptyTitle}
+              </h3>
+              <p className="mt-0.5 text-xs leading-snug text-[#8b949e]">
+                {ui?.certificationsEmptyDescription}
+              </p>
+            </div>
           </div>
+
+          {ui?.certificationsEmptyBadge && (
+            <span className="shrink-0 self-start sm:self-center inline-flex items-center gap-1.5 rounded-full border border-[#a855f7]/30 bg-[#a855f7]/10 px-2.5 py-1 font-mono text-[10px] font-medium uppercase tracking-wider text-[#c084fc]">
+              <span
+                className="h-1.5 w-1.5 rounded-full bg-[#c084fc]"
+                aria-hidden="true"
+              />
+              <span>{ui.certificationsEmptyBadge}</span>
+            </span>
+          )}
         </div>
       ) : (
         <div className="mt-4 space-y-3">

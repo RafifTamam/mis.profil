@@ -148,20 +148,21 @@ export default function Sidebar({ profile, ui }) {
   return (
     <aside
       aria-label={profile?.name || 'Profile sidebar'}
-      className="w-full lg:w-[290px] lg:shrink-0 lg:sticky lg:top-20 lg:self-start"
+      className="w-full lg:w-[276px] xl:w-[288px] lg:shrink-0 lg:sticky lg:top-20 lg:self-start"
     >
-      <div className="rounded-xl border border-[#262b36] bg-[#161b22] p-5">
-        {/* Avatar + Core Identity */}
-        <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-start gap-4">
-          <div className="relative h-20 w-20 sm:h-24 sm:w-24 lg:h-36 lg:w-36 shrink-0 rounded-full bg-[#0d1117] border border-[#262b36] ring-2 ring-purple-500/40 hover:ring-purple-500/70 transition-all duration-150 overflow-hidden flex items-center justify-center">
+      <div className="rounded-xl border border-[#262b36] bg-[#161b22] p-4 xl:p-5">
+        {/* Pixel Art Avatar + Core Identity */}
+        <div className="flex flex-col sm:flex-row lg:flex-col items-start sm:items-center lg:items-start gap-3.5">
+          <div className="relative h-20 w-20 sm:h-24 sm:w-24 lg:h-32 lg:w-32 shrink-0 rounded-full bg-[#0d1117] border border-[#a855f7]/60 ring-2 ring-[#a855f7]/25 hover:border-[#c084fc]/85 hover:ring-[#c084fc]/45 shadow-[0_0_22px_-8px_rgba(168,85,247,0.55)] transition-all duration-150 overflow-hidden flex items-center justify-center">
             {!imgError && avatarSrc ? (
               <img
                 src={avatarSrc}
                 alt={profile?.avatarAlt || profile?.name || 'Avatar'}
-                width={144}
-                height={144}
+                width={128}
+                height={128}
                 decoding="async"
                 loading="eager"
+                style={{ imageRendering: 'pixelated' }}
                 onError={() => setImgError(true)}
                 className="h-full w-full object-cover"
               />
@@ -182,14 +183,14 @@ export default function Sidebar({ profile, ui }) {
             <p className="font-mono text-xs sm:text-sm text-[#8b949e] truncate">
               @{profile?.username}
             </p>
-            <p className="pt-1 text-xs sm:text-sm text-[#c9d1d9] leading-relaxed break-words">
+            <p className="pt-0.5 text-xs sm:text-[13px] text-[#c9d1d9] leading-relaxed break-words">
               {profile?.bio}
             </p>
           </div>
         </div>
 
         {/* Location & Live Local Clock (Asia/Jakarta) */}
-        <ul className="mt-4 pt-4 border-t border-[#262b36] space-y-2 text-xs text-[#8b949e]">
+        <ul className="mt-3.5 pt-3.5 border-t border-[#262b36] space-y-1.5 text-xs text-[#8b949e]">
           <li className="flex items-center gap-2.5">
             <MapPin
               className="h-3.5 w-3.5 shrink-0 text-[#c084fc]"
@@ -217,13 +218,13 @@ export default function Sidebar({ profile, ui }) {
           </li>
         </ul>
 
-        {/* Primary Professional Links (GitHub, LinkedIn, Email + Copy-to-Clipboard) */}
-        <div className="mt-4 pt-4 border-t border-[#262b36]">
-          <h2 className="mb-2.5 font-mono text-[11px] font-semibold uppercase tracking-wider text-[#8b949e]">
+        {/* Compact GitHub-Style Links List (GitHub, LinkedIn, Email + Inline Copy Icon) */}
+        <div className="mt-3.5 pt-3.5 border-t border-[#262b36]">
+          <h2 className="mb-2 font-mono text-[10px] font-semibold uppercase tracking-wider text-[#8b949e]">
             {ui?.professionalLinksTitle}
           </h2>
 
-          <div className="space-y-2">
+          <ul className="space-y-1">
             {profile?.professionalLinks?.map((link) => {
               const Icon = LINK_ICONS[link.id] || ArrowUpRight;
               const isEmail = link.id === 'email' || Boolean(link.copyValue);
@@ -232,109 +233,96 @@ export default function Sidebar({ profile, ui }) {
                 const emailValue = link.copyValue || profile?.email;
 
                 return (
-                  <div key={link.id} className="flex items-stretch gap-1.5">
+                  <li
+                    key={link.id}
+                    className="group flex items-center justify-between gap-1.5 rounded-md px-1.5 py-1 -mx-1.5 hover:bg-[#0d1117]/60 transition-colors duration-150"
+                  >
+                    <a
+                      href={link.url}
+                      className="min-w-0 inline-flex items-center gap-2 text-xs text-[#e6edf3] hover:text-[#c084fc] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] rounded"
+                    >
+                      <Icon
+                        className="h-3.5 w-3.5 shrink-0 text-[#8b949e] group-hover:text-[#c084fc] transition-colors duration-150"
+                        aria-hidden="true"
+                      />
+                      <span className="whitespace-nowrap text-[11.5px] sm:text-xs">
+                        {emailValue}
+                      </span>
+                    </a>
+
                     <button
                       type="button"
                       onClick={() => handleCopyEmail(emailValue)}
-                      title={ui?.copyEmail}
-                      aria-label={`${ui?.copyEmail || 'Copy Email'}: ${emailValue}`}
-                      className={`group flex-1 min-w-0 flex items-center justify-between gap-2 rounded-lg border px-3 py-2 text-left transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22] ${
+                      title={copied ? ui?.copied : ui?.copyEmail}
+                      aria-label={
                         copied
-                          ? 'border-[#a855f7]/70 bg-[#a855f7]/15 text-[#f0f6fc]'
-                          : 'border-[#262b36] bg-[#0d1117]/70 text-[#f0f6fc] hover:border-[#a855f7]/50 hover:bg-[#13161f]'
+                          ? ui?.copied || 'Copied!'
+                          : `${ui?.copyEmail || 'Copy Email'}: ${emailValue}`
+                      }
+                      className={`relative shrink-0 inline-flex h-6 w-6 items-center justify-center rounded-md border transition-colors duration-150 cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] ${
+                        copied
+                          ? 'border-[#a855f7]/60 bg-[#a855f7]/20 text-[#c084fc]'
+                          : 'border-transparent text-[#8b949e] hover:border-[#262b36] hover:bg-[#0d1117] hover:text-[#c084fc]'
                       }`}
                     >
-                      <span className="min-w-0 flex items-center gap-2.5">
-                        {copied ? (
-                          <Check
-                            className="h-4 w-4 shrink-0 text-[#c084fc]"
-                            aria-hidden="true"
-                          />
-                        ) : (
-                          <Icon
-                            className="h-4 w-4 shrink-0 text-[#8b949e] group-hover:text-[#c084fc] transition-colors duration-150"
-                            aria-hidden="true"
-                          />
-                        )}
-                        <span className="min-w-0">
-                          <span className="block text-xs font-medium leading-tight">
-                            {copied ? (
-                              <span className="font-mono text-[#c084fc] font-semibold">
-                                {ui?.copied}
-                              </span>
-                            ) : (
-                              link.label
-                            )}
-                          </span>
-                          <span className="block font-mono text-[11px] text-[#8b949e] truncate">
-                            {emailValue}
-                          </span>
-                        </span>
-                      </span>
-
-                      <span className="shrink-0 text-[#8b949e] group-hover:text-[#c084fc] transition-colors duration-150">
-                        {copied ? (
-                          <span className="sr-only" role="status" aria-live="polite">
+                      {copied ? (
+                        <>
+                          <Check className="h-3 w-3" aria-hidden="true" />
+                          <span
+                            role="status"
+                            aria-live="polite"
+                            className="pointer-events-none absolute -top-7 right-0 whitespace-nowrap rounded-md border border-[#a855f7]/45 bg-[#0d1117] px-1.5 py-0.5 font-mono text-[10px] font-medium text-[#e9d5ff] shadow-md"
+                          >
                             {ui?.copied}
                           </span>
-                        ) : (
-                          <Copy className="h-3.5 w-3.5" aria-hidden="true" />
-                        )}
-                      </span>
+                        </>
+                      ) : (
+                        <Copy className="h-3 w-3" aria-hidden="true" />
+                      )}
                     </button>
-
-                    <a
-                      href={link.url}
-                      title={`mailto:${emailValue}`}
-                      aria-label={`${link.label} (${emailValue})`}
-                      className="shrink-0 inline-flex items-center justify-center rounded-lg border border-[#262b36] bg-[#0d1117]/70 px-2.5 text-[#8b949e] hover:text-[#f0f6fc] hover:border-[#a855f7]/50 hover:bg-[#13161f] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22]"
-                    >
-                      <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-                    </a>
-                  </div>
+                  </li>
                 );
               }
 
               return (
-                <a
-                  key={link.id}
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="group flex items-center justify-between gap-2 rounded-lg border border-[#262b36] bg-[#0d1117]/70 px-3 py-2 text-[#f0f6fc] hover:border-[#a855f7]/50 hover:bg-[#13161f] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7] focus-visible:ring-offset-2 focus-visible:ring-offset-[#161b22]"
-                >
-                  <span className="min-w-0 flex items-center gap-2.5">
-                    <Icon
-                      className="h-4 w-4 shrink-0 text-[#8b949e] group-hover:text-[#c084fc] transition-colors duration-150"
+                <li key={link.id}>
+                  <a
+                    href={link.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="group flex items-center justify-between gap-2 rounded-md px-1.5 py-1 -mx-1.5 text-xs text-[#e6edf3] hover:bg-[#0d1117]/60 hover:text-[#c084fc] transition-colors duration-150 focus:outline-none focus-visible:ring-2 focus-visible:ring-[#a855f7]"
+                  >
+                    <span className="min-w-0 inline-flex items-center gap-2">
+                      <Icon
+                        className="h-3.5 w-3.5 shrink-0 text-[#8b949e] group-hover:text-[#c084fc] transition-colors duration-150"
+                        aria-hidden="true"
+                      />
+                      <span className="font-medium">{link.label}</span>
+                      {link.id === 'github' && link.handle && (
+                        <span className="font-mono text-[11px] text-[#8b949e] group-hover:text-[#c084fc]/80 truncate">
+                          {link.handle}
+                        </span>
+                      )}
+                    </span>
+                    <ArrowUpRight
+                      className="h-3.5 w-3.5 shrink-0 text-[#8b949e]/70 group-hover:text-[#c084fc] transition-colors duration-150"
                       aria-hidden="true"
                     />
-                    <span className="min-w-0">
-                      <span className="block text-xs font-medium leading-tight">
-                        {link.label}
-                      </span>
-                      <span className="block font-mono text-[11px] text-[#8b949e] truncate">
-                        {link.handle}
-                      </span>
-                    </span>
-                  </span>
-                  <ArrowUpRight
-                    className="h-3.5 w-3.5 shrink-0 text-[#8b949e] group-hover:text-[#c084fc] transition-colors duration-150"
-                    aria-hidden="true"
-                  />
-                </a>
+                  </a>
+                </li>
               );
             })}
-          </div>
+          </ul>
         </div>
 
         {/* Secondary Personal Social Links (Subtle / Muted) */}
         {profile?.socialLinks?.length > 0 && (
-          <div className="mt-4 pt-3.5 border-t border-[#262b36] flex flex-wrap items-center justify-between gap-2">
-            <span className="font-mono text-[11px] text-[#8b949e]">
+          <div className="mt-3.5 pt-3 border-t border-[#262b36] flex flex-wrap items-center justify-between gap-2">
+            <span className="font-mono text-[10px] uppercase tracking-wider text-[#8b949e]">
               {ui?.socialLinksTitle}
             </span>
 
-            <div className="flex flex-wrap items-center gap-1.5">
+            <div className="flex flex-wrap items-center gap-1">
               {profile.socialLinks.map((social) => {
                 const Icon = LINK_ICONS[social.id] || ArrowUpRight;
 

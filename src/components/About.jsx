@@ -39,35 +39,35 @@ export default function About({ about }) {
 
       {/* Narrative Paragraphs */}
       {about.paragraphs?.length > 0 && (
-        <div className="mt-4 space-y-3.5 text-sm leading-relaxed text-[#c9d1d9]">
+        <div className="mt-4 space-y-3 text-sm leading-relaxed text-[#c9d1d9]">
           {about.paragraphs.map((paragraph, index) => (
             <p key={index}>{paragraph}</p>
           ))}
         </div>
       )}
 
-      {/* Compact Focus & Activity Highlights */}
+      {/* Minimalist Divided Highlights Strip */}
       {about.highlights?.length > 0 && (
-        <div className="mt-5 grid grid-cols-1 sm:grid-cols-3 gap-3">
+        <dl className="mt-5 grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-[#262b36]/80 rounded-lg border border-[#262b36]/80 bg-[#0d1117]/45">
           {about.highlights.map((item) => {
             const Icon = HIGHLIGHT_ICONS[item.id] || Code2;
 
             return (
-              <div
-                key={item.id}
-                className="rounded-lg border border-[#262b36] bg-[#161b22]/85 px-3.5 py-3 transition-colors duration-150 hover:border-purple-500/40"
-              >
-                <div className="flex items-center gap-1.5 font-mono text-[11px] font-medium uppercase tracking-wider text-[#c084fc]">
-                  <Icon className="h-3.5 w-3.5 shrink-0" aria-hidden="true" />
+              <div key={item.id} className="px-3.5 py-2.5">
+                <dt className="flex items-center gap-1.5 font-mono text-[10px] font-medium uppercase tracking-wider text-[#8b949e]">
+                  <Icon
+                    className="h-3 w-3 shrink-0 text-[#c084fc]"
+                    aria-hidden="true"
+                  />
                   <span className="truncate">{item.label}</span>
-                </div>
-                <p className="mt-1.5 text-xs sm:text-[13px] font-medium text-[#f0f6fc] leading-snug">
+                </dt>
+                <dd className="mt-1 text-xs font-medium text-[#e6edf3] leading-snug">
                   {item.value}
-                </p>
+                </dd>
               </div>
             );
           })}
-        </div>
+        </dl>
       )}
     </section>
   );

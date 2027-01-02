@@ -7,6 +7,7 @@ import Navbar from './components/Navbar';
 import ProjectModal from './components/ProjectModal';
 import Projects from './components/Projects';
 import Sidebar from './components/Sidebar';
+import TechStack from './components/TechStack';
 import { content, DEFAULT_LANG, SUPPORTED_LANGS } from './data/content';
 
 const LANG_STORAGE_KEY = 'rafif-portfolio-lang';
@@ -176,7 +177,7 @@ export default function App() {
       />
 
       <div className="w-full max-w-6xl mx-auto flex-1 px-4 sm:px-6 py-6 sm:py-8">
-        <div className="flex flex-col lg:flex-row items-start gap-6 lg:gap-8">
+        <div className="flex flex-col lg:flex-row items-start gap-6 xl:gap-8">
           {/* Left Sticky Profile Column */}
           <Sidebar profile={t.profile} ui={t.ui} />
 
@@ -189,6 +190,7 @@ export default function App() {
             <div className="rounded-xl border border-[#262b36] bg-[#13161f] [&>#overview]:rounded-t-xl [&>#overview]:rounded-b-none [&>#overview]:border-0">
               <HeroBanner hero={t.hero} profile={t.profile} />
               <About about={t.about} />
+              <TechStack techStack={t.techStack} />
               <Projects
                 projects={t.projects}
                 ui={t.ui}

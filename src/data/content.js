@@ -20,15 +20,14 @@ export const sharedProfile = {
   utcOffsetLabel: 'WIB / UTC+07:00',
   email: 'muhammadrafif.t5@gmail.com',
 
-  // Konfigurasi avatar: saat ini memakai public/foto.jpg.
-  // Catatan: siap diganti kapan saja ke file ilustrasi / pixel-art (mis. '/avatar-pixel.png')
-  // tanpa perlu mengubah komponen Sidebar.
+  // Konfigurasi avatar: memakai ilustrasi pixel art di public/gambar.jpeg
+  // (public/foto.jpg tetap disimpan sebagai backup).
   avatar: {
-    src: '/foto.jpg',
+    src: '/gambar.jpeg',
     fallbackInitials: 'RT',
     alt: {
-      en: 'Profile photo of Muhammad Rafif Tamam',
-      id: 'Foto profil Muhammad Rafif Tamam',
+      en: 'Pixel art avatar of Muhammad Rafif Tamam',
+      id: 'Avatar pixel art Muhammad Rafif Tamam',
     },
   },
 
@@ -93,15 +92,19 @@ export const content = {
     ],
 
     hero: {
-      terminalPrompt: '> hello_world()',
+      terminalPrompt: '> hello_world();',
       name: 'Muhammad Rafif Tamam',
       subtitle: 'Information Systems Student at UIN Syarif Hidayatullah Jakarta',
+      interestPillsLabel: 'Focus areas and academic interests',
       interestPills: [
-        'Information Systems',
-        'Web Development',
-        'System Analysis & Design',
-        'Database & Process Modeling',
+        { id: 'systems', label: 'Information Systems' },
+        { id: 'web', label: 'Web Development' },
+        { id: 'analysis', label: 'System Analysis & Design' },
+        { id: 'database', label: 'Database & Process Modeling' },
       ],
+      techPillsLabel: 'Technologies used across projects and explorations',
+      techPillTitleSuffix: 'used in projects',
+      techPills: ['TypeScript', 'JavaScript', 'Rust', 'HTML', 'CSS'],
       splitBadges: [
         { label: 'focus', value: 'Web & Information Systems' },
         { label: 'campus', value: 'UIN Jakarta' },
@@ -114,25 +117,57 @@ export const content = {
       sectionCode: 'README.md',
       // TODO: Sesuaikan detail pengalaman organisasi atau topik tulisan spesifik Anda
       paragraphs: [
-        'I am an Information Systems undergraduate at UIN Syarif Hidayatullah Jakarta with a strong interest in bridging business processes and practical software engineering. My academic journey focuses on understanding how structured data, clean interfaces, and well-designed workflows solve real operational problems.',
-        'On the technical side, I actively explore modern frontend and web application development, relational database design, and system analysis using structured modeling tools. I value maintainable code, clear documentation, and user-centered digital products.',
-        'Beyond technical coursework, I stay involved in student organization initiatives and collaborative campus activities while maintaining a habit of writing structured notes, technical summaries, and reflective articles to share knowledge clearly.',
+        'I am an Information Systems undergraduate at UIN Syarif Hidayatullah Jakarta who enjoys understanding how business processes, structured data, and simple digital interfaces can work together to solve everyday operational problems.',
+        'Alongside coursework in system analysis, database modeling, and workflow design, I actively explore web development by building practical prototypes, lightweight web apps, and local-first browser extensions—often experimenting with modern tooling and AI-assisted workflows to turn ideas into working tools while learning along the way.',
+        'Outside of technical explorations, I stay involved in student organization initiatives and collaborative campus activities while maintaining a habit of writing structured study notes, process summaries, and reflective pieces to clarify what I learn.',
       ],
       highlights: [
         {
           id: 'tech-focus',
-          label: 'TECH FOCUS',
-          value: 'Web Development & Data Science',
+          label: 'FOCUS AREA',
+          value: 'Information Systems & Web Prototyping',
         },
         {
           id: 'web-tools',
-          label: 'WEB & TOOLS',
-          value: 'Local-First Apps & Browser Extensions',
+          label: 'PROJECT EXPLORATION',
+          value: 'Web Apps & Local-First Extensions',
         },
         {
           id: 'currently-learning',
           label: 'CURRENTLY LEARNING',
-          value: 'Web Dev & Business Process',
+          value: 'Web Fundamentals, Databases & Workflows',
+        },
+      ],
+    },
+
+    techStack: {
+      sectionTitle: 'Technologies Used',
+      sectionCode: 'stack.json',
+      subtitle:
+        "Languages, frameworks, and tools I've used across my projects and technical explorations.",
+      categories: [
+        {
+          id: 'languages',
+          title: 'Languages & Markup Used',
+          items: [
+            { id: 'typescript', name: 'TypeScript' },
+            { id: 'javascript', name: 'JavaScript' },
+            { id: 'rust', name: 'Rust' },
+            { id: 'html5', name: 'HTML5' },
+            { id: 'css3', name: 'CSS3' },
+          ],
+        },
+        {
+          id: 'tools',
+          title: 'Frameworks & Tools Used',
+          items: [
+            { id: 'react', name: 'React' },
+            { id: 'vite', name: 'Vite' },
+            { id: 'tailwindcss', name: 'Tailwind CSS' },
+            { id: 'git', name: 'Git' },
+            { id: 'github', name: 'GitHub' },
+            { id: 'vscode', name: 'VS Code' },
+          ],
         },
       ],
     },
@@ -193,15 +228,17 @@ export const content = {
       copied: 'Copied!',
       projectsSectionTitle: 'Featured Projects',
       projectsSectionSubtitle:
-        'Selected software projects and practical technical builds.',
+        'Selected practical prototypes, web apps, and technical explorations.',
       certificationsSectionTitle: 'Certifications & Training',
       certificationsSectionSubtitle:
         'Verified courses, workshops, and foundational credentials.',
       certificationsEmptyTitle: 'Updating Soon',
       certificationsEmptyDescription:
         'Certifications & training records are currently being curated and will be added soon.',
+      certificationsEmptyBadge: 'In Progress',
       viewRepository: 'View repository',
       viewDetails: 'View details',
+      detailsShort: 'Details',
       liveDemo: 'Live Demo',
       verifyCredential: 'Verify Credential',
       close: 'Close',
@@ -232,15 +269,19 @@ export const content = {
     ],
 
     hero: {
-      terminalPrompt: '> hello_world()',
+      terminalPrompt: '> hello_world();',
       name: 'Muhammad Rafif Tamam',
       subtitle: 'Mahasiswa Sistem Informasi di UIN Syarif Hidayatullah Jakarta',
+      interestPillsLabel: 'Bidang fokus dan minat akademik',
       interestPills: [
-        'Sistem Informasi',
-        'Pengembangan Web',
-        'Analisis & Desain Sistem',
-        'Pemodelan Basis Data & Proses',
+        { id: 'systems', label: 'Sistem Informasi' },
+        { id: 'web', label: 'Pengembangan Web' },
+        { id: 'analysis', label: 'Analisis & Desain Sistem' },
+        { id: 'database', label: 'Pemodelan Basis Data & Proses' },
       ],
+      techPillsLabel: 'Teknologi yang digunakan dalam proyek dan eksplorasi',
+      techPillTitleSuffix: 'digunakan di proyek',
+      techPills: ['TypeScript', 'JavaScript', 'Rust', 'HTML', 'CSS'],
       splitBadges: [
         { label: 'fokus', value: 'Web & Sistem Informasi' },
         { label: 'kampus', value: 'UIN Jakarta' },
@@ -253,25 +294,57 @@ export const content = {
       sectionCode: 'README.id.md',
       // TODO: Sesuaikan detail pengalaman organisasi atau topik tulisan spesifik Anda
       paragraphs: [
-        'Saya adalah mahasiswa S1 Sistem Informasi di UIN Syarif Hidayatullah Jakarta yang memiliki ketertarikan kuat dalam menjembatani kebutuhan proses bisnis dengan rekayasa perangkat lunak yang fungsional. Fokus akademik saya berpusat pada bagaimana struktur data yang rapi, antarmuka yang bersih, dan alur sistem yang terukur dapat menyelesaikan masalah operasional nyata.',
-        'Dari sisi teknis, saya aktif mendalami pengembangan aplikasi web modern, perancangan basis data relasional, serta analisis dan pemodelan sistem. Saya mengutamakan kode yang mudah dirawat, dokumentasi yang terstruktur, serta pengalaman pengguna yang jelas.',
-        'Di luar perkuliahan teknis, saya turut aktif dalam kegiatan organisasi kemahasiswaan dan kolaborasi kepanitiaan kampus, sembari membangun kebiasaan menulis catatan teknis, rangkuman analisis, dan artikel reflektif untuk membagikan pengetahuan secara runtut.',
+        'Saya adalah mahasiswa S1 Sistem Informasi di UIN Syarif Hidayatullah Jakarta yang tertarik memahami bagaimana proses bisnis, struktur data, dan antarmuka digital yang sederhana dapat saling terhubung untuk membantu menyelesaikan kebutuhan operasional sehari-hari.',
+        'Di samping perkuliahan analisis sistem, pemodelan basis data, dan perancangan alur kerja, saya aktif bereksplorasi di bidang pengembangan web dengan membangun prototipe praktis, aplikasi web ringan, dan ekstensi browser local-first—termasuk memanfaatkan workflow eksploratif serta bantuan AI untuk mewujudkan ide sekaligus terus belajar di sepanjang prosesnya.',
+        'Di luar eksplorasi teknis, saya turut aktif dalam kegiatan organisasi kemahasiswaan dan kolaborasi kepanitiaan kampus, sembari membiasakan diri menulis catatan belajar yang terstruktur, rangkuman proses, dan tulisan reflektif untuk memperjelas pemahaman.',
       ],
       highlights: [
         {
           id: 'tech-focus',
-          label: 'FOKUS TEKNIS',
-          value: 'Web Development & Data Science',
+          label: 'FOKUS & MINAT',
+          value: 'Sistem Informasi & Prototipe Web',
         },
         {
           id: 'web-tools',
-          label: 'WEB & TOOLS',
-          value: 'Aplikasi Local-First & Ekstensi Browser',
+          label: 'EKSPLORASI PROYEK',
+          value: 'Aplikasi Web & Ekstensi Local-First',
         },
         {
           id: 'currently-learning',
           label: 'SEDANG DIPELAJARI',
-          value: 'Web Dev & Proses Bisnis',
+          value: 'Dasar Web, Basis Data & Alur Proses',
+        },
+      ],
+    },
+
+    techStack: {
+      sectionTitle: 'Teknologi yang Pernah Digunakan',
+      sectionCode: 'stack.json',
+      subtitle:
+        'Bahasa, framework, dan tools yang pernah saya gunakan dalam pengembangan proyek dan eksplorasi teknis.',
+      categories: [
+        {
+          id: 'languages',
+          title: 'Bahasa & Markup yang Digunakan',
+          items: [
+            { id: 'typescript', name: 'TypeScript' },
+            { id: 'javascript', name: 'JavaScript' },
+            { id: 'rust', name: 'Rust' },
+            { id: 'html5', name: 'HTML5' },
+            { id: 'css3', name: 'CSS3' },
+          ],
+        },
+        {
+          id: 'tools',
+          title: 'Framework & Tools yang Digunakan',
+          items: [
+            { id: 'react', name: 'React' },
+            { id: 'vite', name: 'Vite' },
+            { id: 'tailwindcss', name: 'Tailwind CSS' },
+            { id: 'git', name: 'Git' },
+            { id: 'github', name: 'GitHub' },
+            { id: 'vscode', name: 'VS Code' },
+          ],
         },
       ],
     },
@@ -332,15 +405,17 @@ export const content = {
       copied: 'Tersalin!',
       projectsSectionTitle: 'Proyek Pilihan',
       projectsSectionSubtitle:
-        'Kumpulan proyek perangkat lunak dan eksplorasi teknis pilihan.',
+        'Kumpulan prototipe praktis, aplikasi web, dan eksplorasi teknis pilihan.',
       certificationsSectionTitle: 'Sertifikasi & Pelatihan',
       certificationsSectionSubtitle:
         'Kursus terverifikasi, lokakarya, dan kredensial kompetensi dasar.',
       certificationsEmptyTitle: 'Segera Menyusul',
       certificationsEmptyDescription:
         'Daftar sertifikasi & pelatihan sedang dalam proses kurasi dan akan segera menyusul.',
+      certificationsEmptyBadge: 'Dalam Kurasi',
       viewRepository: 'Lihat repositori',
       viewDetails: 'Lihat detail',
+      detailsShort: 'Detail',
       liveDemo: 'Demo Langsung',
       verifyCredential: 'Verifikasi Kredensial',
       close: 'Tutup',
